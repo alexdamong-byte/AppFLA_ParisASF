@@ -1,11 +1,19 @@
 [
   {
-    "equipe": "FC TIKITACOS",
-    "points": 21,
+    "equipe": "UAC PARIS 12",
+    "points": 24,
     "joues": 6,
+    "gagnes": 6,
+    "nuls": 0,
+    "perdus": 0
+  },
+  {
+    "equipe": "FC TIKITACOS",
+    "points": 22,
+    "joues": 7,
     "gagnes": 5,
     "nuls": 0,
-    "perdus": 1
+    "perdus": 2
   },
   {
     "equipe": "LE TIR ASCBB C",
@@ -14,14 +22,6 @@
     "gagnes": 5,
     "nuls": 0,
     "perdus": 1
-  },
-  {
-    "equipe": "UAC PARIS 12",
-    "points": 20,
-    "joues": 5,
-    "gagnes": 5,
-    "nuls": 0,
-    "perdus": 0
   },
   {
     "equipe": "CLAN TETARD FC",
@@ -33,6 +33,22 @@
   },
   {
     "equipe": "LA MEUTE",
+    "points": 18,
+    "joues": 6,
+    "gagnes": 4,
+    "nuls": 0,
+    "perdus": 2
+  },
+  {
+    "equipe": "LA DISTILLERIE FC A",
+    "points": 17,
+    "joues": 8,
+    "gagnes": 3,
+    "nuls": 0,
+    "perdus": 5
+  },
+  {
+    "equipe": "ASTEC FC",
     "points": 14,
     "joues": 5,
     "gagnes": 3,
@@ -40,36 +56,36 @@
     "perdus": 2
   },
   {
-    "equipe": "ASTEC FC",
-    "points": 13,
-    "joues": 4,
-    "gagnes": 3,
-    "nuls": 0,
-    "perdus": 1
-  },
-  {
-    "equipe": "LA DISTILLERIE FC A",
+    "equipe": "FC PARIS CLICHY B",
     "points": 12,
-    "joues": 6,
+    "joues": 5,
     "gagnes": 2,
-    "nuls": 0,
-    "perdus": 4
+    "nuls": 1,
+    "perdus": 2
   },
   {
     "equipe": "TECHNIP",
-    "points": 10,
-    "joues": 6,
+    "points": 11,
+    "joues": 7,
     "gagnes": 1,
     "nuls": 1,
-    "perdus": 4
+    "perdus": 5
+  },
+  {
+    "equipe": "LA DISTILLERIE FC C",
+    "points": 11,
+    "joues": 5,
+    "gagnes": 2,
+    "nuls": 0,
+    "perdus": 3
   },
   {
     "equipe": "PARIS ASF",
-    "points": 9,
-    "joues": 3,
+    "points": 10,
+    "joues": 4,
     "gagnes": 2,
     "nuls": 0,
-    "perdus": 1
+    "perdus": 2
   },
   {
     "equipe": "PAZIZOU FC A",
@@ -80,28 +96,12 @@
     "perdus": 3
   },
   {
-    "equipe": "FC PARIS CLICHY B",
-    "points": 8,
-    "joues": 4,
-    "gagnes": 1,
-    "nuls": 1,
-    "perdus": 2
-  },
-  {
     "equipe": "PANAMPRIDE FC C",
     "points": 0,
     "joues": 5,
     "gagnes": 1,
     "nuls": 0,
     "perdus": 4
-  },
-  {
-    "equipe": "LA DISTILLERIE FC C",
-    "points": 7,
-    "joues": 4,
-    "gagnes": 1,
-    "nuls": 0,
-    "perdus": 3
   },
   {
     "equipe": "PANAMPRIDE FC B",

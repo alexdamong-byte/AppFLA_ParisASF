@@ -105,8 +105,11 @@
     "exterieur": "LA MEUTE",
     "date": "2026-12-02T21:30:00",
     "venue": "Stade Municipal de Chatillon",
-    "score": null,
-    "statut": "upcoming"
+    "score": [
+      2,
+      5
+    ],
+    "statut": "past"
   },
   {
     "competition": "Championnat",
