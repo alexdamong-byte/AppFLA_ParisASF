@@ -8,6 +8,14 @@
     "perdus": 0
   },
   {
+    "equipe": "CLAN TETARD FC",
+    "points": 23,
+    "joues": 8,
+    "gagnes": 5,
+    "nuls": 0,
+    "perdus": 3
+  },
+  {
     "equipe": "FC TIKITACOS",
     "points": 22,
     "joues": 7,
@@ -22,14 +30,6 @@
     "gagnes": 5,
     "nuls": 0,
     "perdus": 1
-  },
-  {
-    "equipe": "CLAN TETARD FC",
-    "points": 19,
-    "joues": 7,
-    "gagnes": 4,
-    "nuls": 0,
-    "perdus": 3
   },
   {
     "equipe": "LA MEUTE",
@@ -89,11 +89,11 @@
   },
   {
     "equipe": "PAZIZOU FC A",
-    "points": 9,
-    "joues": 5,
+    "points": 10,
+    "joues": 6,
     "gagnes": 1,
     "nuls": 1,
-    "perdus": 3
+    "perdus": 4
   },
   {
     "equipe": "PANAMPRIDE FC C",
