@@ -1,11 +1,19 @@
 [
   {
-    "equipe": "UAC PARIS 12",
-    "points": 24,
-    "joues": 6,
+    "equipe": "LE TIR ASCBB C",
+    "points": 25,
+    "joues": 7,
     "gagnes": 6,
     "nuls": 0,
-    "perdus": 0
+    "perdus": 1
+  },
+  {
+    "equipe": "UAC PARIS 12",
+    "points": 25,
+    "joues": 7,
+    "gagnes": 6,
+    "nuls": 0,
+    "perdus": 1
   },
   {
     "equipe": "CLAN TETARD FC",
@@ -22,14 +30,6 @@
     "gagnes": 5,
     "nuls": 0,
     "perdus": 2
-  },
-  {
-    "equipe": "LE TIR ASCBB C",
-    "points": 21,
-    "joues": 6,
-    "gagnes": 5,
-    "nuls": 0,
-    "perdus": 1
   },
   {
     "equipe": "LA MEUTE",
