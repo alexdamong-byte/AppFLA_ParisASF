@@ -1,5 +1,13 @@
 [
   {
+    "equipe": "CLAN TETARD FC",
+    "points": 27,
+    "joues": 9,
+    "gagnes": 6,
+    "nuls": 0,
+    "perdus": 3
+  },
+  {
     "equipe": "LE TIR ASCBB C",
     "points": 25,
     "joues": 7,
@@ -14,14 +22,6 @@
     "gagnes": 6,
     "nuls": 0,
     "perdus": 1
-  },
-  {
-    "equipe": "CLAN TETARD FC",
-    "points": 23,
-    "joues": 8,
-    "gagnes": 5,
-    "nuls": 0,
-    "perdus": 3
   },
   {
     "equipe": "FC TIKITACOS",
@@ -57,11 +57,11 @@
   },
   {
     "equipe": "FC PARIS CLICHY B",
-    "points": 12,
-    "joues": 5,
+    "points": 13,
+    "joues": 6,
     "gagnes": 2,
     "nuls": 1,
-    "perdus": 2
+    "perdus": 3
   },
   {
     "equipe": "TECHNIP",
