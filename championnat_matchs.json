@@ -1,5 +1,1543 @@
 [
   {
+    "journee": 1,
+    "domicile": "LE TIR ASCBB C",
+    "exterieur": "FC TIKITACOS",
+    "date": "",
+    "score": [
+      5,
+      4
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 1,
+    "domicile": "TECHNIP",
+    "exterieur": "PAZIZOU FC A",
+    "date": "",
+    "score": [
+      2,
+      3
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 1,
+    "domicile": "UAC PARIS 12",
+    "exterieur": "LA DISTILLERIE FC A",
+    "date": "",
+    "score": [
+      5,
+      0
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 1,
+    "domicile": "LA MEUTE",
+    "exterieur": "ASTEC FC",
+    "date": "",
+    "score": [
+      4,
+      1
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 1,
+    "domicile": "PANAMPRIDE FC C",
+    "exterieur": "FC PARIS CLICHY B",
+    "date": "",
+    "score": [
+      3,
+      4
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 1,
+    "domicile": "PARIS ASF",
+    "exterieur": "PANAMPRIDE FC B",
+    "date": "",
+    "score": [
+      5,
+      2
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 1,
+    "domicile": "CLAN TETARD FC",
+    "exterieur": "LA DISTILLERIE FC C",
+    "date": "",
+    "score": [
+      6,
+      1
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 2,
+    "domicile": "FC TIKITACOS",
+    "exterieur": "LA DISTILLERIE FC C",
+    "date": "",
+    "score": [
+      7,
+      2
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 2,
+    "domicile": "PAZIZOU FC A",
+    "exterieur": "LE TIR ASCBB C",
+    "date": "",
+    "score": [
+      1,
+      6
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 2,
+    "domicile": "FC PARIS CLICHY B",
+    "exterieur": "TECHNIP",
+    "date": "",
+    "score": [
+      7,
+      7
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 2,
+    "domicile": "PANAMPRIDE FC B",
+    "exterieur": "LA DISTILLERIE FC A",
+    "date": "",
+    "score": [
+      3,
+      4
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 2,
+    "domicile": "LA MEUTE",
+    "exterieur": "UAC PARIS 12",
+    "date": "",
+    "score": [
+      1,
+      2
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 2,
+    "domicile": "CLAN TETARD FC",
+    "exterieur": "PARIS ASF",
+    "date": "",
+    "score": [
+      0,
+      4
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 2,
+    "domicile": "ASTEC FC",
+    "exterieur": "PANAMPRIDE FC C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 3,
+    "domicile": "LE TIR ASCBB C",
+    "exterieur": "FC PARIS CLICHY B",
+    "date": "",
+    "score": [
+      6,
+      3
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 3,
+    "domicile": "TECHNIP",
+    "exterieur": "ASTEC FC",
+    "date": "",
+    "score": [
+      3,
+      5
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 3,
+    "domicile": "LA DISTILLERIE FC A",
+    "exterieur": "CLAN TETARD FC",
+    "date": "",
+    "score": [
+      1,
+      4
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 3,
+    "domicile": "PANAMPRIDE FC C",
+    "exterieur": "LA MEUTE",
+    "date": "",
+    "score": [
+      3,
+      5
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 3,
+    "domicile": "UAC PARIS 12",
+    "exterieur": "PANAMPRIDE FC B",
+    "date": "",
+    "score": [
+      2,
+      1
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 3,
+    "domicile": "PARIS ASF",
+    "exterieur": "FC TIKITACOS",
+    "date": "",
+    "score": [
+      1,
+      7
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 3,
+    "domicile": "LA DISTILLERIE FC C",
+    "exterieur": "PAZIZOU FC A",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 4,
+    "domicile": "FC TIKITACOS",
+    "exterieur": "LA DISTILLERIE FC A",
+    "date": "",
+    "score": [
+      11,
+      2
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 4,
+    "domicile": "ASTEC FC",
+    "exterieur": "LE TIR ASCBB C",
+    "date": "",
+    "score": [
+      5,
+      4
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 4,
+    "domicile": "FC PARIS CLICHY B",
+    "exterieur": "LA DISTILLERIE FC C",
+    "date": "",
+    "score": [
+      1,
+      3
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 4,
+    "domicile": "CLAN TETARD FC",
+    "exterieur": "PANAMPRIDE FC B",
+    "date": "",
+    "score": [
+      6,
+      1
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 4,
+    "domicile": "PANAMPRIDE FC C",
+    "exterieur": "UAC PARIS 12",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 4,
+    "domicile": "LA MEUTE",
+    "exterieur": "TECHNIP",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 4,
+    "domicile": "PAZIZOU FC A",
+    "exterieur": "PARIS ASF",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 5,
+    "domicile": "LE TIR ASCBB C",
+    "exterieur": "LA MEUTE",
+    "date": "",
+    "score": [
+      3,
+      2
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 5,
+    "domicile": "TECHNIP",
+    "exterieur": "PANAMPRIDE FC C",
+    "date": "",
+    "score": [
+      5,
+      2
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 5,
+    "domicile": "LA DISTILLERIE FC A",
+    "exterieur": "PAZIZOU FC A",
+    "date": "",
+    "score": [
+      6,
+      2
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 5,
+    "domicile": "PANAMPRIDE FC B",
+    "exterieur": "FC TIKITACOS",
+    "date": "",
+    "score": [
+      2,
+      8
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 5,
+    "domicile": "UAC PARIS 12",
+    "exterieur": "CLAN TETARD FC",
+    "date": "",
+    "score": [
+      3,
+      2
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 5,
+    "domicile": "PARIS ASF",
+    "exterieur": "FC PARIS CLICHY B",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 5,
+    "domicile": "LA DISTILLERIE FC C",
+    "exterieur": "ASTEC FC",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 6,
+    "domicile": "FC TIKITACOS",
+    "exterieur": "CLAN TETARD FC",
+    "date": "",
+    "score": [
+      4,
+      1
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 6,
+    "domicile": "PANAMPRIDE FC C",
+    "exterieur": "LE TIR ASCBB C",
+    "date": "",
+    "score": [
+      1,
+      7
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 6,
+    "domicile": "FC PARIS CLICHY B",
+    "exterieur": "LA DISTILLERIE FC A",
+    "date": "",
+    "score": [
+      5,
+      2
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 6,
+    "domicile": "LA MEUTE",
+    "exterieur": "LA DISTILLERIE FC C",
+    "date": "",
+    "score": [
+      3,
+      1
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 6,
+    "domicile": "PAZIZOU FC A",
+    "exterieur": "PANAMPRIDE FC B",
+    "date": "",
+    "score": [
+      3,
+      3
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 6,
+    "domicile": "TECHNIP",
+    "exterieur": "UAC PARIS 12",
+    "date": "",
+    "score": [
+      3,
+      5
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 6,
+    "domicile": "ASTEC FC",
+    "exterieur": "PARIS ASF",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 7,
+    "domicile": "LA DISTILLERIE FC A",
+    "exterieur": "ASTEC FC",
+    "date": "",
+    "score": [
+      2,
+      1
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 7,
+    "domicile": "PANAMPRIDE FC B",
+    "exterieur": "FC PARIS CLICHY B",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 7,
+    "domicile": "UAC PARIS 12",
+    "exterieur": "FC TIKITACOS",
+    "date": "",
+    "score": [
+      3,
+      1
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 7,
+    "domicile": "PARIS ASF",
+    "exterieur": "LA MEUTE",
+    "date": "",
+    "score": [
+      2,
+      5
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 7,
+    "domicile": "CLAN TETARD FC",
+    "exterieur": "PAZIZOU FC A",
+    "date": "",
+    "score": [
+      4,
+      1
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 7,
+    "domicile": "LE TIR ASCBB C",
+    "exterieur": "TECHNIP",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 7,
+    "domicile": "LA DISTILLERIE FC C",
+    "exterieur": "PANAMPRIDE FC C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 8,
+    "domicile": "TECHNIP",
+    "exterieur": "LA DISTILLERIE FC C",
+    "date": "",
+    "score": [
+      4,
+      5
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 8,
+    "domicile": "LE TIR ASCBB C",
+    "exterieur": "UAC PARIS 12",
+    "date": "",
+    "score": [
+      6,
+      2
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 8,
+    "domicile": "FC PARIS CLICHY B",
+    "exterieur": "CLAN TETARD FC",
+    "date": "",
+    "score": [
+      2,
+      3
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 8,
+    "domicile": "LA MEUTE",
+    "exterieur": "LA DISTILLERIE FC A",
+    "date": "",
+    "score": [
+      5,
+      2
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 8,
+    "domicile": "PANAMPRIDE FC B",
+    "exterieur": "ASTEC FC",
+    "date": "",
+    "score": [
+      5,
+      5
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 8,
+    "domicile": "PARIS ASF",
+    "exterieur": "PANAMPRIDE FC C",
+    "date": "",
+    "score": [
+      3,
+      2
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 8,
+    "domicile": "PAZIZOU FC A",
+    "exterieur": "FC TIKITACOS",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 9,
+    "domicile": "FC TIKITACOS",
+    "exterieur": "FC PARIS CLICHY B",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 9,
+    "domicile": "LA DISTILLERIE FC C",
+    "exterieur": "LE TIR ASCBB C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 9,
+    "domicile": "LA DISTILLERIE FC A",
+    "exterieur": "PANAMPRIDE FC C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 9,
+    "domicile": "PANAMPRIDE FC B",
+    "exterieur": "LA MEUTE",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 9,
+    "domicile": "UAC PARIS 12",
+    "exterieur": "PAZIZOU FC A",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 9,
+    "domicile": "PARIS ASF",
+    "exterieur": "TECHNIP",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 9,
+    "domicile": "CLAN TETARD FC",
+    "exterieur": "ASTEC FC",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 10,
+    "domicile": "LE TIR ASCBB C",
+    "exterieur": "PARIS ASF",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 10,
+    "domicile": "TECHNIP",
+    "exterieur": "LA DISTILLERIE FC A",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 10,
+    "domicile": "LA MEUTE",
+    "exterieur": "CLAN TETARD FC",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 10,
+    "domicile": "PANAMPRIDE FC C",
+    "exterieur": "PANAMPRIDE FC B",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 10,
+    "domicile": "PAZIZOU FC A",
+    "exterieur": "FC PARIS CLICHY B",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 10,
+    "domicile": "LA DISTILLERIE FC C",
+    "exterieur": "UAC PARIS 12",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 10,
+    "domicile": "ASTEC FC",
+    "exterieur": "FC TIKITACOS",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 11,
+    "domicile": "PARIS ASF",
+    "exterieur": "LA DISTILLERIE FC C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 11,
+    "domicile": "FC TIKITACOS",
+    "exterieur": "LA MEUTE",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 11,
+    "domicile": "LA DISTILLERIE FC A",
+    "exterieur": "LE TIR ASCBB C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 11,
+    "domicile": "PANAMPRIDE FC B",
+    "exterieur": "TECHNIP",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 11,
+    "domicile": "PAZIZOU FC A",
+    "exterieur": "ASTEC FC",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 11,
+    "domicile": "FC PARIS CLICHY B",
+    "exterieur": "UAC PARIS 12",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 11,
+    "domicile": "CLAN TETARD FC",
+    "exterieur": "PANAMPRIDE FC C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 12,
+    "domicile": "ASTEC FC",
+    "exterieur": "FC PARIS CLICHY B",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 12,
+    "domicile": "FC TIKITACOS",
+    "exterieur": "PANAMPRIDE FC C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 12,
+    "domicile": "LE TIR ASCBB C",
+    "exterieur": "PANAMPRIDE FC B",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 12,
+    "domicile": "LA MEUTE",
+    "exterieur": "PAZIZOU FC A",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 12,
+    "domicile": "PARIS ASF",
+    "exterieur": "UAC PARIS 12",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 12,
+    "domicile": "CLAN TETARD FC",
+    "exterieur": "TECHNIP",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 12,
+    "domicile": "LA DISTILLERIE FC C",
+    "exterieur": "LA DISTILLERIE FC A",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 13,
+    "domicile": "CLAN TETARD FC",
+    "exterieur": "LE TIR ASCBB C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 13,
+    "domicile": "FC PARIS CLICHY B",
+    "exterieur": "LA MEUTE",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 13,
+    "domicile": "TECHNIP",
+    "exterieur": "FC TIKITACOS",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 13,
+    "domicile": "LA DISTILLERIE FC A",
+    "exterieur": "PARIS ASF",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 13,
+    "domicile": "PANAMPRIDE FC C",
+    "exterieur": "PAZIZOU FC A",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 13,
+    "domicile": "UAC PARIS 12",
+    "exterieur": "ASTEC FC",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 13,
+    "domicile": "LA DISTILLERIE FC C",
+    "exterieur": "PANAMPRIDE FC B",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 14,
+    "domicile": "FC TIKITACOS",
+    "exterieur": "LE TIR ASCBB C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 14,
+    "domicile": "FC PARIS CLICHY B",
+    "exterieur": "PANAMPRIDE FC C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 14,
+    "domicile": "LA DISTILLERIE FC A",
+    "exterieur": "UAC PARIS 12",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 14,
+    "domicile": "PANAMPRIDE FC B",
+    "exterieur": "PARIS ASF",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 14,
+    "domicile": "PAZIZOU FC A",
+    "exterieur": "TECHNIP",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 14,
+    "domicile": "ASTEC FC",
+    "exterieur": "LA MEUTE",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 14,
+    "domicile": "LA DISTILLERIE FC C",
+    "exterieur": "CLAN TETARD FC",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 15,
+    "domicile": "LE TIR ASCBB C",
+    "exterieur": "PAZIZOU FC A",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 15,
+    "domicile": "LA DISTILLERIE FC C",
+    "exterieur": "FC TIKITACOS",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 15,
+    "domicile": "TECHNIP",
+    "exterieur": "FC PARIS CLICHY B",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 15,
+    "domicile": "LA DISTILLERIE FC A",
+    "exterieur": "PANAMPRIDE FC B",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 15,
+    "domicile": "UAC PARIS 12",
+    "exterieur": "LA MEUTE",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 15,
+    "domicile": "PANAMPRIDE FC C",
+    "exterieur": "ASTEC FC",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 15,
+    "domicile": "PARIS ASF",
+    "exterieur": "CLAN TETARD FC",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 16,
+    "domicile": "ASTEC FC",
+    "exterieur": "TECHNIP",
+    "date": "",
+    "score": [
+      8,
+      3
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 16,
+    "domicile": "CLAN TETARD FC",
+    "exterieur": "LA DISTILLERIE FC A",
+    "date": "",
+    "score": [
+      7,
+      1
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 16,
+    "domicile": "FC TIKITACOS",
+    "exterieur": "PARIS ASF",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 16,
+    "domicile": "LE TIR ASCBB C",
+    "exterieur": "FC PARIS CLICHY B",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 16,
+    "domicile": "LA MEUTE",
+    "exterieur": "PANAMPRIDE FC C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 16,
+    "domicile": "PANAMPRIDE FC B",
+    "exterieur": "UAC PARIS 12",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 16,
+    "domicile": "PAZIZOU FC A",
+    "exterieur": "LA DISTILLERIE FC C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 17,
+    "domicile": "LA DISTILLERIE FC C",
+    "exterieur": "FC PARIS CLICHY B",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 17,
+    "domicile": "TECHNIP",
+    "exterieur": "LA MEUTE",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 17,
+    "domicile": "LA DISTILLERIE FC A",
+    "exterieur": "FC TIKITACOS",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 17,
+    "domicile": "PANAMPRIDE FC B",
+    "exterieur": "CLAN TETARD FC",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 17,
+    "domicile": "UAC PARIS 12",
+    "exterieur": "PANAMPRIDE FC C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 17,
+    "domicile": "PARIS ASF",
+    "exterieur": "PAZIZOU FC A",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 17,
+    "domicile": "LE TIR ASCBB C",
+    "exterieur": "ASTEC FC",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 18,
+    "domicile": "ASTEC FC",
+    "exterieur": "LA DISTILLERIE FC C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 18,
+    "domicile": "FC TIKITACOS",
+    "exterieur": "PANAMPRIDE FC B",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 18,
+    "domicile": "LA MEUTE",
+    "exterieur": "LE TIR ASCBB C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 18,
+    "domicile": "FC PARIS CLICHY B",
+    "exterieur": "PARIS ASF",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 18,
+    "domicile": "PAZIZOU FC A",
+    "exterieur": "LA DISTILLERIE FC A",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 18,
+    "domicile": "PANAMPRIDE FC C",
+    "exterieur": "TECHNIP",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 18,
+    "domicile": "CLAN TETARD FC",
+    "exterieur": "UAC PARIS 12",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 19,
+    "domicile": "LA DISTILLERIE FC C",
+    "exterieur": "LA MEUTE",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 19,
+    "domicile": "LE TIR ASCBB C",
+    "exterieur": "PANAMPRIDE FC C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 19,
+    "domicile": "LA DISTILLERIE FC A",
+    "exterieur": "FC PARIS CLICHY B",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 19,
+    "domicile": "PANAMPRIDE FC B",
+    "exterieur": "PAZIZOU FC A",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 19,
+    "domicile": "UAC PARIS 12",
+    "exterieur": "TECHNIP",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 19,
+    "domicile": "CLAN TETARD FC",
+    "exterieur": "FC TIKITACOS",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 19,
+    "domicile": "PARIS ASF",
+    "exterieur": "ASTEC FC",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 20,
+    "domicile": "ASTEC FC",
+    "exterieur": "LA DISTILLERIE FC A",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 20,
+    "domicile": "TECHNIP",
+    "exterieur": "LE TIR ASCBB C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 20,
+    "domicile": "FC PARIS CLICHY B",
+    "exterieur": "PANAMPRIDE FC B",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 20,
+    "domicile": "LA MEUTE",
+    "exterieur": "PARIS ASF",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 20,
+    "domicile": "PANAMPRIDE FC C",
+    "exterieur": "LA DISTILLERIE FC C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 20,
+    "domicile": "PAZIZOU FC A",
+    "exterieur": "CLAN TETARD FC",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 20,
+    "domicile": "FC TIKITACOS",
+    "exterieur": "UAC PARIS 12",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 21,
+    "domicile": "FC TIKITACOS",
+    "exterieur": "PAZIZOU FC A",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 21,
+    "domicile": "LA DISTILLERIE FC C",
+    "exterieur": "TECHNIP",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 21,
+    "domicile": "LA DISTILLERIE FC A",
+    "exterieur": "LA MEUTE",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 21,
+    "domicile": "PANAMPRIDE FC C",
+    "exterieur": "PARIS ASF",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 21,
+    "domicile": "UAC PARIS 12",
+    "exterieur": "LE TIR ASCBB C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 21,
+    "domicile": "CLAN TETARD FC",
+    "exterieur": "FC PARIS CLICHY B",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 21,
+    "domicile": "ASTEC FC",
+    "exterieur": "PANAMPRIDE FC B",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 22,
+    "domicile": "LE TIR ASCBB C",
+    "exterieur": "LA DISTILLERIE FC C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 22,
+    "domicile": "FC PARIS CLICHY B",
+    "exterieur": "FC TIKITACOS",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 22,
+    "domicile": "TECHNIP",
+    "exterieur": "PARIS ASF",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 22,
+    "domicile": "PANAMPRIDE FC C",
+    "exterieur": "LA DISTILLERIE FC A",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 22,
+    "domicile": "LA MEUTE",
+    "exterieur": "PANAMPRIDE FC B",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 22,
+    "domicile": "PAZIZOU FC A",
+    "exterieur": "UAC PARIS 12",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 22,
+    "domicile": "ASTEC FC",
+    "exterieur": "CLAN TETARD FC",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 23,
+    "domicile": "FC TIKITACOS",
+    "exterieur": "ASTEC FC",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 23,
+    "domicile": "PARIS ASF",
+    "exterieur": "LE TIR ASCBB C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 23,
+    "domicile": "FC PARIS CLICHY B",
+    "exterieur": "PAZIZOU FC A",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 23,
+    "domicile": "LA DISTILLERIE FC A",
+    "exterieur": "TECHNIP",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 23,
+    "domicile": "PANAMPRIDE FC B",
+    "exterieur": "PANAMPRIDE FC C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 23,
+    "domicile": "UAC PARIS 12",
+    "exterieur": "LA DISTILLERIE FC C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 23,
+    "domicile": "CLAN TETARD FC",
+    "exterieur": "LA MEUTE",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 24,
+    "domicile": "PANAMPRIDE FC C",
+    "exterieur": "CLAN TETARD FC",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 24,
+    "domicile": "LA DISTILLERIE FC C",
+    "exterieur": "PARIS ASF",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 24,
+    "domicile": "LE TIR ASCBB C",
+    "exterieur": "LA DISTILLERIE FC A",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 24,
+    "domicile": "TECHNIP",
+    "exterieur": "PANAMPRIDE FC B",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 24,
+    "domicile": "LA MEUTE",
+    "exterieur": "FC TIKITACOS",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 24,
+    "domicile": "UAC PARIS 12",
+    "exterieur": "FC PARIS CLICHY B",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 24,
+    "domicile": "ASTEC FC",
+    "exterieur": "PAZIZOU FC A",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 25,
+    "domicile": "PANAMPRIDE FC B",
+    "exterieur": "LE TIR ASCBB C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 25,
+    "domicile": "FC PARIS CLICHY B",
+    "exterieur": "ASTEC FC",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 25,
+    "domicile": "TECHNIP",
+    "exterieur": "CLAN TETARD FC",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 25,
+    "domicile": "LA DISTILLERIE FC A",
+    "exterieur": "LA DISTILLERIE FC C",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 25,
+    "domicile": "PAZIZOU FC A",
+    "exterieur": "LA MEUTE",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 25,
+    "domicile": "PANAMPRIDE FC C",
+    "exterieur": "FC TIKITACOS",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 25,
+    "domicile": "UAC PARIS 12",
+    "exterieur": "PARIS ASF",
+    "date": "",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
     "journee": 26,
     "domicile": "PAZIZOU FC A",
     "exterieur": "PANAMPRIDE FC C",
