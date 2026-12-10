@@ -890,6 +890,15 @@ function viewTeam(teamName){
  const rkIdx = ranking.findIndex(r => normCompact(r.p) === targetCompact);
  const rk = rkIdx >= 0 ? ranking[rkIdx] : null;
 
+ // Index des dates connues par journée depuis matches.json (calendrier Paris ASF)
+ const dateParJournee = {};
+ matches.forEach(m => {
+  if(m.journee && m.dt && !isNaN(new Date(m.dt).getTime())){
+   const iso = new Date(m.dt).toISOString();
+   if(!dateParJournee[m.journee]) dateParJournee[m.journee] = iso;
+  }
+ });
+
  // Récupérer tous les matchs de cette équipe depuis championnat_matchs.json (ou fallback matches.json)
  const sourceList = (champMatches && champMatches.length) ? champMatches : matches;
  const teamGames = sourceList.filter(g => {
@@ -907,10 +916,17 @@ function viewTeam(teamName){
    const sOpp = Number(isHome ? g.score[1] : g.score[0]);
    res = sOwn > sOpp ? 'V' : (sOwn < sOpp ? 'D' : 'N');
   }
-  const rawDate = g.date || g.dt;
+  const matchedAsf = matches.find(m =>
+   normCompact(m.home) === normCompact(dom) &&
+   normCompact(m.away) === normCompact(ext) &&
+   (!g.journee || !m.journee || m.journee === g.journee)
+  );
+  const rawDate = (matchedAsf && matchedAsf.dt) || g.date || g.dt || (g.journee ? dateParJournee[g.journee] : null);
   const dtObj = rawDate ? new Date(rawDate) : null;
-  const validDate = !!(dtObj && !isNaN(dtObj.getTime()));
-  return { ...g, dom, ext, isHome, hasScore, res, dtObj, validDate };
+  // Considérer une date comme valide si elle a une heure non nulle ou si elle provient de matches.json
+  const hasRealTime = !!(dtObj && !isNaN(dtObj.getTime()) && (matchedAsf || dtObj.getHours() !== 0 || dtObj.getMinutes() !== 0));
+  const validDate = !!(dtObj && !isNaN(dtObj.getTime()) && (hasRealTime || !g.journee));
+  return { ...g, dom, ext, isHome, hasScore, res, dtObj, validDate, hasRealTime };
  }).sort((a,b) => {
   if(a.validDate && b.validDate) return a.dtObj - b.dtObj;
   if(a.validDate && !b.validDate) return -1;
@@ -977,7 +993,7 @@ function viewTeam(teamName){
      ${(g.journee || isAsf) ? `<div class="mtoprow"><div class="small">${g.journee ? 'Journée ' + g.journee : 'Championnat'}${isAsf ? ' · <b style="color:var(--green)">vs Paris ASF</b>' : ''}</div></div>` : ''}
      <div class="trow"><span class="teamlink" data-team="${esc(g.dom)}" style="${norm(g.dom)==='PARIS ASF'?'color:var(--green);font-weight:900':''}">${esc(g.dom)}</span><span>-</span></div>
      <div class="trow"><span class="teamlink" data-team="${esc(g.ext)}" style="${norm(g.ext)==='PARIS ASF'?'color:var(--green);font-weight:900':''}">${esc(g.ext)}</span><span>-</span></div>
-     ${g.dtObj && !isNaN(g.dtObj) ? `<div class="venue">${fmtTime(g.dtObj)}</div>` : ''}
+     ${g.hasRealTime ? `<div class="venue">${fmtTime(g.dtObj)}</div>` : ''}
     </div>
    </div>`;
   });
