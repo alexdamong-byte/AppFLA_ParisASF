@@ -341,5 +341,16 @@
     "venue": "Parc des Sports de Bobigny - terrain 5",
     "score": null,
     "statut": "upcoming"
+  },
+  {
+    "competition": "Championnat",
+    "competition_nom": "Foot à 7 - Semaine - 4ème division A · Journée 9 · Aller",
+    "journee": 9,
+    "domicile": "PARIS ASF",
+    "exterieur": "TECHNIP",
+    "date": "2026-12-16T21:30:00",
+    "venue": "Stade Municipal de Chatillon",
+    "score": null,
+    "statut": "upcoming"
   }
 ]
