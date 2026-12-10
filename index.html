@@ -376,7 +376,7 @@ async function loadDonneesFLA(){
    const row = dbBySource[sourceId(m)];
    return {id:`${idx}-${m.date}`, dbId: row?row.id:null, feuilleValidee: row?!!row.feuille_validee:false,
     statsRemplies: row?!!row.stats_remplies:false,
-    comp:m.competition, dt:new Date(m.date), home:m.domicile, away:m.exterieur,
+    comp:m.competition, journee:m.journee||null, dt:new Date(m.date), home:m.domicile, away:m.exterieur,
     venue:cleanVenue(m.venue), status:m.statut, score:m.score};
   }).sort((a,b)=>a.dt-b.dt);
   ranking = cl.map(r=>({p:r.equipe, pt:r.points, j:r.joues, g:r.gagnes, n:r.nuls, l:r.perdus, me:r.equipe==="PARIS ASF"}))
@@ -884,30 +884,39 @@ function viewMatch(m){
 
 function viewTeam(teamName){
  const norm = s => String(s || "").trim().toUpperCase();
+ const normCompact = s => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
  const target = norm(teamName);
- const rkIdx = ranking.findIndex(r => norm(r.p) === target);
+ const targetCompact = normCompact(teamName);
+ const rkIdx = ranking.findIndex(r => normCompact(r.p) === targetCompact);
  const rk = rkIdx >= 0 ? ranking[rkIdx] : null;
 
  // Récupérer tous les matchs de cette équipe depuis championnat_matchs.json (ou fallback matches.json)
  const sourceList = (champMatches && champMatches.length) ? champMatches : matches;
  const teamGames = sourceList.filter(g => {
-  const h = norm(g.domicile || g.home);
-  const a = norm(g.exterieur || g.away);
-  return h === target || a === target;
+  const h = normCompact(g.domicile || g.home);
+  const a = normCompact(g.exterieur || g.away);
+  return h === targetCompact || a === targetCompact;
  }).map(g => {
   const dom = g.domicile || g.home;
   const ext = g.exterieur || g.away;
-  const isHome = norm(dom) === target;
-  const hasScore = Array.isArray(g.score) && g.score.length >= 2 && g.score[0] !== null && g.score[0] !== undefined && !isNaN(Number(g.score[0])) && !isNaN(Number(g.score[1]));
+  const isHome = normCompact(dom) === targetCompact;
+  const hasScore = Array.isArray(g.score) && g.score.length >= 2 && g.score[0] !== null && g.score[0] !== undefined && g.score[0] !== '-' && !isNaN(Number(g.score[0])) && !isNaN(Number(g.score[1]));
   let res = null; // 'V', 'N', 'D'
   if(hasScore){
    const sOwn = Number(isHome ? g.score[0] : g.score[1]);
    const sOpp = Number(isHome ? g.score[1] : g.score[0]);
    res = sOwn > sOpp ? 'V' : (sOwn < sOpp ? 'D' : 'N');
   }
-  const dtObj = g.date ? new Date(g.date) : (g.dt || null);
-  return { ...g, dom, ext, isHome, hasScore, res, dtObj };
- }).sort((a,b) => (a.dtObj || 0) - (b.dtObj || 0));
+  const rawDate = g.date || g.dt;
+  const dtObj = rawDate ? new Date(rawDate) : null;
+  const validDate = !!(dtObj && !isNaN(dtObj.getTime()));
+  return { ...g, dom, ext, isHome, hasScore, res, dtObj, validDate };
+ }).sort((a,b) => {
+  if(a.validDate && b.validDate) return a.dtObj - b.dtObj;
+  if(a.validDate && !b.validDate) return -1;
+  if(!a.validDate && b.validDate) return 1;
+  return (a.journee || 999) - (b.journee || 999);
+ });
 
  const pastGames = teamGames.filter(g => g.hasScore);
  const upcomingGames = teamGames.filter(g => !g.hasScore);
@@ -938,7 +947,7 @@ function viewTeam(teamName){
    const resCls = g.res === 'V' ? 'win' : (g.res === 'D' ? 'loss' : 'draw');
    const homeWin = g.score[0] > g.score[1], awayWin = g.score[1] > g.score[0];
    h += `<div class="mrow ${isAsf?'hi-asf':''}" ${linkedMatch ? `data-open="${linkedMatch.id}"` : 'style="cursor:default"'}>
-    <div class="dblock d-past"><b>${g.dtObj && !isNaN(g.dtObj) ? fmtDay(g.dtObj) : 'J'+(g.journee||'-')}</b><span style="font-size:13px">${g.dtObj && !isNaN(g.dtObj) ? fmtMonAbbr(g.dtObj) : 'CHAMP.'}</span></div>
+    <div class="dblock d-past"><b>${g.validDate ? fmtDay(g.dtObj) : (g.journee ? 'J'+g.journee : '—')}</b><span style="font-size:13px">${g.validDate ? fmtMonAbbr(g.dtObj) : 'CHAMP.'}</span></div>
     <div class="minfo">
      <div class="mtoprow">
       <div class="small">${g.journee ? 'Journée ' + g.journee : (g.competition || 'Championnat')}${isAsf ? ' · <b style="color:var(--green)">vs Paris ASF</b>' : ''}</div>
@@ -963,7 +972,7 @@ function viewTeam(teamName){
    const isAsf = target !== "PARIS ASF" && (norm(g.dom) === "PARIS ASF" || norm(g.ext) === "PARIS ASF");
    const linkedMatch = findAsfMatchUp(g);
    h += `<div class="mrow ${isAsf?'hi-asf':''}" ${linkedMatch ? `data-open="${linkedMatch.id}"` : 'style="cursor:default"'}>
-    <div class="dblock d-wait"><b>${g.dtObj && !isNaN(g.dtObj) ? fmtDay(g.dtObj) : 'J'+(g.journee||'-')}</b><span style="font-size:13px">${g.dtObj && !isNaN(g.dtObj) ? fmtMonAbbr(g.dtObj) : 'CHAMP.'}</span></div>
+    <div class="dblock d-wait"><b>${g.validDate ? fmtDay(g.dtObj) : (g.journee ? 'J'+g.journee : '—')}</b><span style="font-size:13px">${g.validDate ? fmtMonAbbr(g.dtObj) : 'CHAMP.'}</span></div>
     <div class="minfo">
      ${(g.journee || isAsf) ? `<div class="mtoprow"><div class="small">${g.journee ? 'Journée ' + g.journee : 'Championnat'}${isAsf ? ' · <b style="color:var(--green)">vs Paris ASF</b>' : ''}</div></div>` : ''}
      <div class="trow"><span class="teamlink" data-team="${esc(g.dom)}" style="${norm(g.dom)==='PARIS ASF'?'color:var(--green);font-weight:900':''}">${esc(g.dom)}</span><span>-</span></div>
