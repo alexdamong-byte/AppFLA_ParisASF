@@ -107,6 +107,7 @@ td{text-align:center;padding:10px 2px;border-bottom:1px solid var(--line);}
 tr:last-child td{border-bottom:none;}
 .tot{background:var(--chipbg);font-weight:800;}
 .hi{background:rgba(2, 135, 108, 0.25) !important;}
+.mrow.hi-asf{background:rgba(2, 135, 108, 0.16);border-left:4px solid var(--green);}
 .hi td b{font-weight:900;color:var(--green);}
 
 /* Spécifique Classement */
@@ -463,12 +464,11 @@ async function relancerRetardataires(m){
   return;
  }
  
- showConfirm("Rappel de présence", `Envoyer un rappel in-app et préparer l'email de relance pour les ${sansReponse.length} retardataires ?`, async () => {
+ showConfirm("Rappel de présence", `Envoyer un rappel in-app aux ${sansReponse.length} retardataire(s) ?`, async () => {
   const dateStr = fmtDateFull(m.dt);
   const heureStr = fmtTime(m.dt);
   const msg = `Dispo pour le match du ${dateStr} à ${heureStr} ? Réponds vite dans l'app !`;
   
-  // 1. Insertion des notifications in-app
   const notifsAInserer = sansReponse.map(j => ({
    joueur_id: j.id,
    match_id: m.dbId,
@@ -479,17 +479,9 @@ async function relancerRetardataires(m){
   
   const { error } = await sb.from("notifications").insert(notifsAInserer);
   if(error) {
-   console.warn("Erreur insertion notifications in-app :", error);
-  }
-  
-  // 2. Préparation du lien mailto avec tous les retardataires en copie cachée (BCC)
-  const emails = sansReponse.map(j => j.email).filter(Boolean);
-  if(emails.length > 0) {
-   const sujet = encodeURIComponent(`Paris ASF : Réponse attendue pour le match du ${dateStr}`);
-   const corps = encodeURIComponent(`Salut les gars,\n\nMerci d'indiquer dès que possible votre présence pour le match contre ${m.domicile === "PARIS ASF" ? m.exterieur : m.domicile} prévu le ${dateStr} à ${heureStr} :\nhttps://alexdamong-byte.github.io/AppFLA_ParisASF/\n\nAllez Paris ASF !`);
-   window.location.href = `mailto:?bcc=${emails.join(",")}&subject=${sujet}&body=${corps}`;
+   alert("Erreur lors de l'enregistrement des notifications : " + error.message);
   } else {
-   alert(`Rappel in-app envoyé à ${sansReponse.length} joueur(s) !`);
+   alert(`Rappel envoyé dans l'app à ${sansReponse.length} joueur(s) !`);
   }
  });
 }
@@ -932,21 +924,28 @@ function viewTeam(teamName){
  if(pastGames.length === 0){
   h += `<div class="card"><div class="small" style="text-align:center">Aucun match joué enregistré pour cette équipe${(!champMatches || !champMatches.length) ? ' (exécute le scraper pour charger toute la poule).' : '.'}</div></div>`;
  } else {
+  const findAsfMatch = g => {
+   const isAsf = norm(g.dom) === "PARIS ASF" || norm(g.ext) === "PARIS ASF";
+   if(!isAsf || target === "PARIS ASF") return null;
+   return matches.find(m => norm(m.home) === norm(g.dom) && norm(m.away) === norm(g.ext) && (!g.journee || !m.journee || m.journee === g.journee)) || null;
+  };
+
   h += `<div class="sheet-card">`;
   pastGames.slice().reverse().forEach(g => {
+   const isAsf = target !== "PARIS ASF" && (norm(g.dom) === "PARIS ASF" || norm(g.ext) === "PARIS ASF");
+   const linkedMatch = findAsfMatch(g);
    const resLabel = g.res === 'V' ? 'Victoire' : (g.res === 'D' ? 'Défaite' : 'Nul');
    const resCls = g.res === 'V' ? 'win' : (g.res === 'D' ? 'loss' : 'draw');
    const homeWin = g.score[0] > g.score[1], awayWin = g.score[1] > g.score[0];
-   const dateTxt = g.dtObj && !isNaN(g.dtObj) ? `${fmtDay(g.dtObj)} ${fmtMonAbbr(g.dtObj)}` : '';
-   h += `<div class="mrow" style="cursor:default">
+   h += `<div class="mrow ${isAsf?'hi-asf':''}" ${linkedMatch ? `data-open="${linkedMatch.id}"` : 'style="cursor:default"'}>
     <div class="dblock d-past"><b>${g.dtObj && !isNaN(g.dtObj) ? fmtDay(g.dtObj) : 'J'+(g.journee||'-')}</b><span style="font-size:13px">${g.dtObj && !isNaN(g.dtObj) ? fmtMonAbbr(g.dtObj) : 'CHAMP.'}</span></div>
     <div class="minfo">
      <div class="mtoprow">
-      <div class="small">${g.journee ? 'Journée ' + g.journee : (g.competition || 'Championnat')}</div>
+      <div class="small">${g.journee ? 'Journée ' + g.journee : (g.competition || 'Championnat')}${isAsf ? ' · <b style="color:var(--green)">vs Paris ASF</b>' : ''}</div>
       <span class="mres ${resCls}">${resLabel}</span>
      </div>
-     <div class="trow ${homeWin?'win':''}"><span class="teamlink" data-team="${esc(g.dom)}">${esc(g.dom)}</span><span>${g.score[0]}</span></div>
-     <div class="trow ${awayWin?'win':''}"><span class="teamlink" data-team="${esc(g.ext)}">${esc(g.ext)}</span><span>${g.score[1]}</span></div>
+     <div class="trow ${homeWin?'win':''}"><span class="teamlink" data-team="${esc(g.dom)}" style="${norm(g.dom)==='PARIS ASF'?'color:var(--green);font-weight:900':''}">${esc(g.dom)}</span><span>${g.score[0]}</span></div>
+     <div class="trow ${awayWin?'win':''}"><span class="teamlink" data-team="${esc(g.ext)}" style="${norm(g.ext)==='PARIS ASF'?'color:var(--green);font-weight:900':''}">${esc(g.ext)}</span><span>${g.score[1]}</span></div>
     </div>
    </div>`;
   });
@@ -954,14 +953,21 @@ function viewTeam(teamName){
  }
 
  if(upcomingGames.length > 0){
+  const findAsfMatchUp = g => {
+   const isAsf = norm(g.dom) === "PARIS ASF" || norm(g.ext) === "PARIS ASF";
+   if(!isAsf || target === "PARIS ASF") return null;
+   return matches.find(m => norm(m.home) === norm(g.dom) && norm(m.away) === norm(g.ext)) || null;
+  };
   h += `<h3 class="sect">Matchs à venir (${upcomingGames.length})</h3><div class="sheet-card">`;
   upcomingGames.forEach(g => {
-   h += `<div class="mrow" style="cursor:default">
+   const isAsf = target !== "PARIS ASF" && (norm(g.dom) === "PARIS ASF" || norm(g.ext) === "PARIS ASF");
+   const linkedMatch = findAsfMatchUp(g);
+   h += `<div class="mrow ${isAsf?'hi-asf':''}" ${linkedMatch ? `data-open="${linkedMatch.id}"` : 'style="cursor:default"'}>
     <div class="dblock d-wait"><b>${g.dtObj && !isNaN(g.dtObj) ? fmtDay(g.dtObj) : 'J'+(g.journee||'-')}</b><span style="font-size:13px">${g.dtObj && !isNaN(g.dtObj) ? fmtMonAbbr(g.dtObj) : 'CHAMP.'}</span></div>
     <div class="minfo">
-     ${g.journee ? `<div class="mtoprow"><div class="small">Journée ${g.journee}</div></div>` : ''}
-     <div class="trow"><span class="teamlink" data-team="${esc(g.dom)}">${esc(g.dom)}</span><span>-</span></div>
-     <div class="trow"><span class="teamlink" data-team="${esc(g.ext)}">${esc(g.ext)}</span><span>-</span></div>
+     ${(g.journee || isAsf) ? `<div class="mtoprow"><div class="small">${g.journee ? 'Journée ' + g.journee : 'Championnat'}${isAsf ? ' · <b style="color:var(--green)">vs Paris ASF</b>' : ''}</div></div>` : ''}
+     <div class="trow"><span class="teamlink" data-team="${esc(g.dom)}" style="${norm(g.dom)==='PARIS ASF'?'color:var(--green);font-weight:900':''}">${esc(g.dom)}</span><span>-</span></div>
+     <div class="trow"><span class="teamlink" data-team="${esc(g.ext)}" style="${norm(g.ext)==='PARIS ASF'?'color:var(--green);font-weight:900':''}">${esc(g.ext)}</span><span>-</span></div>
      ${g.dtObj && !isNaN(g.dtObj) ? `<div class="venue">${fmtTime(g.dtObj)}</div>` : ''}
     </div>
    </div>`;
