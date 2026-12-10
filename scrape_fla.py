@@ -229,6 +229,8 @@ def parse_championnat_matchs(equipes_poule):
                         if prev.get("score") is None and entry.get("score") is not None:
                             prev["score"] = entry["score"]
                             prev["statut"] = "past"
+                    # Réinitialise current_date après chaque match pour éviter qu'une date précédente ne fuite vers un match sans date propre
+                    current_date = ""
                     i += consumed
                     continue
 
