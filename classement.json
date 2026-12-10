@@ -33,26 +33,26 @@
   },
   {
     "equipe": "LA MEUTE",
-    "points": 18,
-    "joues": 6,
-    "gagnes": 4,
+    "points": 22,
+    "joues": 7,
+    "gagnes": 5,
     "nuls": 0,
     "perdus": 2
   },
   {
     "equipe": "LA DISTILLERIE FC A",
-    "points": 17,
-    "joues": 8,
+    "points": 18,
+    "joues": 9,
     "gagnes": 3,
     "nuls": 0,
-    "perdus": 5
+    "perdus": 6
   },
   {
     "equipe": "ASTEC FC",
-    "points": 14,
-    "joues": 5,
+    "points": 16,
+    "joues": 6,
     "gagnes": 3,
-    "nuls": 0,
+    "nuls": 1,
     "perdus": 2
   },
   {
@@ -96,19 +96,19 @@
     "perdus": 4
   },
   {
+    "equipe": "PANAMPRIDE FC B",
+    "points": 9,
+    "joues": 7,
+    "gagnes": 0,
+    "nuls": 2,
+    "perdus": 5
+  },
+  {
     "equipe": "PANAMPRIDE FC C",
     "points": 0,
     "joues": 5,
     "gagnes": 1,
     "nuls": 0,
     "perdus": 4
-  },
-  {
-    "equipe": "PANAMPRIDE FC B",
-    "points": 7,
-    "joues": 6,
-    "gagnes": 0,
-    "nuls": 1,
-    "perdus": 5
   }
 ]
