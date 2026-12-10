@@ -41,29 +41,19 @@ def get_text_lines(url):
     text = soup.get_text("\n")
     return [l.strip() for l in text.split("\n") if l.strip()], soup
 
-def parse_matches():
-    lines, soup = get_text_lines(f"{BASE}/teams/{TEAM_ID}")
-    text = re.sub(r"\s+", " ", soup.get_text(" ")).strip()
-    try:
-        start = text.index("Toutes les rencontres de la saison")
-        end = text.index("Matchs à venir", start)
-    except ValueError:
-        raise RuntimeError("Sections introuvables — le site a peut-être changé.")
-    section = text[start:end]
-
+def _extract_matches_from_section(section):
     mois_alt = "|".join(MOIS)
     pat = re.compile(
         r"(Coupe|Championnat)\s+(.*?)\s+(?:Domicile|Extérieur)\s+"
         r"(Reçoit|Se déplace chez)\s+(.*?)\s+"
         rf"(?:{JOURS})\.\s*(\d{{1,2}})\s+({mois_alt})\.?\s+(\d{{4}})[\s·]+"
-        r"(\d{1,2})h(\d{2})[\s·]+"
-        r"(.*?)\s+"
-        r"(?:(\d+)\s*–\s*(\d+)\s*[VDN]|À jouer)"
+        r"(\d{1,2})h(\d{2})(?:[\s·]+(.*?))?\s+"
+        r"(?:(\d+)\s*[–-]\s*(\d+)\s*[VDN]|À jouer|Reporté|A jouer)"
     )
-    matches = []
+    found = []
     for m in pat.finditer(section):
         comp_type, comp_name, sens, opponent, d, mo, y, hh, mm, venue, own, opp = m.groups()
-        venue = re.sub(r"\s*\(ouvre l'itinéraire.*?\)\s*$", "", venue).strip()
+        venue = re.sub(r"\s*\(ouvre l'itinéraire.*?\)\s*$", "", (venue or "")).strip()
         recoit = (sens == "Reçoit")
         date_iso = f"{y}-{MOIS[mo]:02d}-{int(d):02d}T{int(hh):02d}:{mm}:00"
         if own is not None:
@@ -73,13 +63,41 @@ def parse_matches():
         else:
             score, statut = None, "upcoming"
         journee_m = re.search(r"Journée\s*(\d+)", comp_name)
-        matches.append({
+        found.append({
             "competition": comp_type, "competition_nom": comp_name.strip(" —"),
             "journee": int(journee_m.group(1)) if journee_m else None,
             "domicile": "PARIS ASF" if recoit else opponent.strip(),
             "exterieur": opponent.strip() if recoit else "PARIS ASF",
             "date": date_iso, "venue": venue or "Lieu à confirmer", "score": score, "statut": statut,
         })
+    return found
+
+def parse_matches():
+    lines, soup = get_text_lines(f"{BASE}/teams/{TEAM_ID}")
+    text = re.sub(r"\s+", " ", soup.get_text(" ")).strip()
+    try:
+        start = text.index("Toutes les rencontres de la saison")
+    except ValueError:
+        raise RuntimeError("Section 'Toutes les rencontres de la saison' introuvable — le site a peut-être changé.")
+
+    if "Matchs à venir" in text[start:]:
+        end = text.index("Matchs à venir", start)
+        main_section = text[start:end]
+        tail_section = text[end:]
+    else:
+        main_section = text[start:]
+        tail_section = ""
+
+    matches = _extract_matches_from_section(main_section)
+
+    # Si une rencontre (ex. TECHNIP) figure après "Matchs à venir" ou n'a pas été captée dans la section principale, on la récupère aussi
+    seen = {source_id(x) for x in matches}
+    for extra in _extract_matches_from_section(tail_section):
+        sid = source_id(extra)
+        if sid not in seen:
+            seen.add(sid)
+            matches.append(extra)
+
     return matches
 
 def parse_classement():
