@@ -51,3 +51,11 @@ jobs:
           git add classement.json matches.json calendrier.ics
           git commit -m "Mise à jour automatique (Classement + Calendrier)" || echo "Aucun changement à sauvegarder"
           git push
+
+      - name: Sauvegarder et publier les JSON
+        run: |
+          git config --global user.name "Bot-FLA"
+          git config --global user.email "bot@actions.github.com"
+          git add classement.json matches.json championnat_matchs.json calendrier.ics
+          git commit -m "Mise à jour automatique (Classement + Calendrier)" || echo "Aucun changement à sauvegarder"
+          git push
