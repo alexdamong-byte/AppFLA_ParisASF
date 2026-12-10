@@ -75,6 +75,11 @@ nav button.active{background:var(--green);color:#fff;}
 .mhead a{color:var(--green);font-size:16px;display:block;margin-top:4px;text-decoration:underline;cursor:pointer;}
 .mhead .comp2{font-size:14px;color:var(--gold);margin-top:4px;display:flex;justify-content:center;gap:4px;}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;}
+.teamlink{cursor:pointer;text-decoration:underline;text-decoration-color:rgba(2,135,108,0.45);text-underline-offset:3px;}
+.teamlink:hover{color:var(--green);}
+.form-dots{display:flex;justify-content:center;gap:6px;margin-top:8px;}
+.fdot{width:24px;height:24px;border-radius:6px;font-size:12px;font-weight:800;color:#fff;display:inline-flex;align-items:center;justify-content:center;}
+.fdot.v{background:var(--green);} .fdot.d{background:var(--red);} .fdot.n{background:var(--grey);}
 .teamrow{display:flex;justify-content:space-between;font-size:18px;font-weight:500;padding:5px 0;}
 .teamrow.win{font-weight:800;}
 h3.sect{text-align:center;font-size:14px;letter-spacing:1px;color:var(--muted);margin:14px 0 8px;text-transform:uppercase;}
@@ -212,7 +217,7 @@ const SUPABASE_URL = "https://wwesvvclxvgktgchmwmf.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind3ZXN2dmNseHZna3RnY2htd21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA2ODIzMDcsImV4cCI6MjEwNjI1ODMwN30.4_SA-HnMKP73noJ6QOeUJJ8dViCOp3WzLhN-w7H8K2Q";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-let ME="", MY_ID="", MY_EMAIL="", ROLE="joueur", currentTab="cal", currentMatch=null, theme="light";
+let ME="", MY_ID="", MY_EMAIL="", ROLE="joueur", currentTab="cal", currentMatch=null, currentTeam=null, theme="light";
 let pendingMatch = new URLSearchParams(location.search).get("match");
 const initials=n=>n.split(" ").map(w=>w[0]).slice(0,2).join("").toUpperCase();
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -346,7 +351,7 @@ document.getElementById("codeBtn").onclick = async ()=>{
 sb.auth.onAuthStateChange((event, session)=>{ if(session) loadJoueurEtDemarre(session); });
 sb.auth.getSession().then(({data})=>{ if(data.session) loadJoueurEtDemarre(data.session); });
 
-let matches=[], ranking=[];
+let matches=[], ranking=[], champMatches=[];
 const MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
 const fmtTime=d=>d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
 const fmtDay=d=>d.getDate().toString().padStart(2,"0");
@@ -357,8 +362,13 @@ const sourceId = m => `${m.competition}|${m.domicile}|${m.exterieur}|${m.date}`;
 
 async function loadDonneesFLA(){
  try{
-  const [mRes, clRes] = await Promise.all([fetch("matches.json"), fetch("classement.json")]);
+  const [mRes, clRes, chRes] = await Promise.all([
+   fetch("matches.json"),
+   fetch("classement.json"),
+   fetch("championnat_matchs.json").catch(()=>null)
+  ]);
   const rawMatches = await mRes.json(), cl = await clRes.json();
+  champMatches = (chRes && chRes.ok) ? await chRes.json() : [];
   const {data: dbMatches} = await sb.from("matchs").select("id,source_id,feuille_validee,stats_remplies");
   const dbBySource = {}; (dbMatches||[]).forEach(r=>dbBySource[r.source_id]=r);
   matches = rawMatches.filter(m=>m.date).map((m,idx)=>{
@@ -453,11 +463,12 @@ async function relancerRetardataires(m){
   return;
  }
  
- showConfirm("Rappel de présence", `Envoyer un rappel in-app aux ${sansReponse.length} retardataire(s) ?`, async () => {
+ showConfirm("Rappel de présence", `Envoyer un rappel in-app et préparer l'email de relance pour les ${sansReponse.length} retardataires ?`, async () => {
   const dateStr = fmtDateFull(m.dt);
   const heureStr = fmtTime(m.dt);
   const msg = `Dispo pour le match du ${dateStr} à ${heureStr} ? Réponds vite dans l'app !`;
   
+  // 1. Insertion des notifications in-app
   const notifsAInserer = sansReponse.map(j => ({
    joueur_id: j.id,
    match_id: m.dbId,
@@ -468,9 +479,17 @@ async function relancerRetardataires(m){
   
   const { error } = await sb.from("notifications").insert(notifsAInserer);
   if(error) {
-   alert("Erreur lors de l'enregistrement des notifications : " + error.message);
+   console.warn("Erreur insertion notifications in-app :", error);
+  }
+  
+  // 2. Préparation du lien mailto avec tous les retardataires en copie cachée (BCC)
+  const emails = sansReponse.map(j => j.email).filter(Boolean);
+  if(emails.length > 0) {
+   const sujet = encodeURIComponent(`Paris ASF : Réponse attendue pour le match du ${dateStr}`);
+   const corps = encodeURIComponent(`Salut les gars,\n\nMerci d'indiquer dès que possible votre présence pour le match contre ${m.domicile === "PARIS ASF" ? m.exterieur : m.domicile} prévu le ${dateStr} à ${heureStr} :\nhttps://alexdamong-byte.github.io/AppFLA_ParisASF/\n\nAllez Paris ASF !`);
+   window.location.href = `mailto:?bcc=${emails.join(",")}&subject=${sujet}&body=${corps}`;
   } else {
-   alert(`Rappel envoyé dans l'app à ${sansReponse.length} joueur(s) !`);
+   alert(`Rappel in-app envoyé à ${sansReponse.length} joueur(s) !`);
   }
  });
 }
@@ -619,7 +638,7 @@ function viewCal(){
 
 function viewRank(){
  return `<h2 class="title">CLASSEMENT</h2><div class="sheet-card" style="padding:6px 0"><table class="rank-table"><tr><th>#</th><th>Équipe</th><th>Pts</th><th>J</th><th>G</th><th>N</th><th>P</th></tr>
- ${ranking.map((r,i)=>`<tr class="${r.me?'hi':''}"><td>${i+1}</td><td>${r.me?'<b>'+r.p+'</b>':r.p}</td><td><b>${r.pt}</b></td><td>${r.j}</td><td>${r.g}</td><td>${r.n}</td><td>${r.l}</td></tr>`).join("")}
+ ${ranking.map((r,i)=>`<tr class="${r.me?'hi':''}"><td>${i+1}</td><td><span class="teamlink" data-team="${esc(r.p)}">${r.me?'<b>'+esc(r.p)+'</b>':esc(r.p)}</span></td><td><b>${r.pt}</b></td><td>${r.j}</td><td>${r.g}</td><td>${r.n}</td><td>${r.l}</td></tr>`).join("")}
  </table></div>`;
 }
 
@@ -714,8 +733,8 @@ function viewMatch(m){
   ${m.comp==="Coupe"?`<div class="comp2">🏆 Coupe</div>`:''}
  </div>
  <div class="card">
-  <div class="teamrow ${m.score&&m.score[0]>m.score[1]?'win':''}"><span>${m.domicile || m.home}</span><span>${m.score?m.score[0]:'-'}</span></div>
-  <div class="teamrow ${m.score&&m.score[1]>m.score[0]?'win':''}"><span>${m.exterieur || m.away}</span><span>${m.score?m.score[1]:'-'}</span></div>
+  <div class="teamrow ${m.score&&m.score[0]>m.score[1]?'win':''}"><span class="teamlink" data-team="${esc(m.domicile || m.home)}">${esc(m.domicile || m.home)}</span><span>${m.score?m.score[0]:'-'}</span></div>
+  <div class="teamrow ${m.score&&m.score[1]>m.score[0]?'win':''}"><span class="teamlink" data-team="${esc(m.exterieur || m.away)}">${esc(m.exterieur || m.away)}</span><span>${m.score?m.score[1]:'-'}</span></div>
  </div>`;
  
  if(m.status==="upcoming"){
@@ -871,10 +890,93 @@ function viewMatch(m){
  return h;
 }
 
+function viewTeam(teamName){
+ const norm = s => String(s || "").trim().toUpperCase();
+ const target = norm(teamName);
+ const rkIdx = ranking.findIndex(r => norm(r.p) === target);
+ const rk = rkIdx >= 0 ? ranking[rkIdx] : null;
+
+ // Récupérer tous les matchs de cette équipe depuis championnat_matchs.json (ou fallback matches.json)
+ const sourceList = (champMatches && champMatches.length) ? champMatches : matches;
+ const teamGames = sourceList.filter(g => {
+  const h = norm(g.domicile || g.home);
+  const a = norm(g.exterieur || g.away);
+  return h === target || a === target;
+ }).map(g => {
+  const dom = g.domicile || g.home;
+  const ext = g.exterieur || g.away;
+  const isHome = norm(dom) === target;
+  const hasScore = Array.isArray(g.score) && g.score.length >= 2 && g.score[0] !== null && g.score[0] !== undefined && !isNaN(Number(g.score[0])) && !isNaN(Number(g.score[1]));
+  let res = null; // 'V', 'N', 'D'
+  if(hasScore){
+   const sOwn = Number(isHome ? g.score[0] : g.score[1]);
+   const sOpp = Number(isHome ? g.score[1] : g.score[0]);
+   res = sOwn > sOpp ? 'V' : (sOwn < sOpp ? 'D' : 'N');
+  }
+  const dtObj = g.date ? new Date(g.date) : (g.dt || null);
+  return { ...g, dom, ext, isHome, hasScore, res, dtObj };
+ }).sort((a,b) => (a.dtObj || 0) - (b.dtObj || 0));
+
+ const pastGames = teamGames.filter(g => g.hasScore);
+ const upcomingGames = teamGames.filter(g => !g.hasScore);
+ const last5 = pastGames.slice(-5);
+
+ let h = `<div class="backbar"><button class="bk" data-back="1">←</button></div>
+ <div class="mhead">
+  <div class="dt">${esc(teamName)}</div>
+  ${rk ? `<div class="small" style="margin-top:4px">${rkIdx+1}${rkIdx===0?'er':'e'} du classement · <b>${rk.pt} pts</b> (${rk.j} J : ${rk.g}G / ${rk.n}N / ${rk.l}P)</div>` : ''}
+  ${last5.length ? `<div class="form-dots" title="5 derniers matchs">${last5.map(g=>`<span class="fdot ${g.res.toLowerCase()}">${g.res}</span>`).join("")}</div>` : ''}
+ </div>`;
+
+ h += `<h3 class="sect">Résultats de la saison (${pastGames.length})</h3>`;
+ if(pastGames.length === 0){
+  h += `<div class="card"><div class="small" style="text-align:center">Aucun match joué enregistré pour cette équipe${(!champMatches || !champMatches.length) ? ' (exécute le scraper pour charger toute la poule).' : '.'}</div></div>`;
+ } else {
+  h += `<div class="sheet-card">`;
+  pastGames.slice().reverse().forEach(g => {
+   const resLabel = g.res === 'V' ? 'Victoire' : (g.res === 'D' ? 'Défaite' : 'Nul');
+   const resCls = g.res === 'V' ? 'win' : (g.res === 'D' ? 'loss' : 'draw');
+   const homeWin = g.score[0] > g.score[1], awayWin = g.score[1] > g.score[0];
+   const dateTxt = g.dtObj && !isNaN(g.dtObj) ? `${fmtDay(g.dtObj)} ${fmtMonAbbr(g.dtObj)}` : '';
+   h += `<div class="mrow" style="cursor:default">
+    <div class="dblock d-past"><b>${g.dtObj && !isNaN(g.dtObj) ? fmtDay(g.dtObj) : 'J'+(g.journee||'-')}</b><span style="font-size:13px">${g.dtObj && !isNaN(g.dtObj) ? fmtMonAbbr(g.dtObj) : 'CHAMP.'}</span></div>
+    <div class="minfo">
+     <div class="mtoprow">
+      <div class="small">${g.journee ? 'Journée ' + g.journee : (g.competition || 'Championnat')}</div>
+      <span class="mres ${resCls}">${resLabel}</span>
+     </div>
+     <div class="trow ${homeWin?'win':''}"><span class="teamlink" data-team="${esc(g.dom)}">${esc(g.dom)}</span><span>${g.score[0]}</span></div>
+     <div class="trow ${awayWin?'win':''}"><span class="teamlink" data-team="${esc(g.ext)}">${esc(g.ext)}</span><span>${g.score[1]}</span></div>
+    </div>
+   </div>`;
+  });
+  h += `</div>`;
+ }
+
+ if(upcomingGames.length > 0){
+  h += `<h3 class="sect">Matchs à venir (${upcomingGames.length})</h3><div class="sheet-card">`;
+  upcomingGames.forEach(g => {
+   h += `<div class="mrow" style="cursor:default">
+    <div class="dblock d-wait"><b>${g.dtObj && !isNaN(g.dtObj) ? fmtDay(g.dtObj) : 'J'+(g.journee||'-')}</b><span style="font-size:13px">${g.dtObj && !isNaN(g.dtObj) ? fmtMonAbbr(g.dtObj) : 'CHAMP.'}</span></div>
+    <div class="minfo">
+     ${g.journee ? `<div class="mtoprow"><div class="small">Journée ${g.journee}</div></div>` : ''}
+     <div class="trow"><span class="teamlink" data-team="${esc(g.dom)}">${esc(g.dom)}</span><span>-</span></div>
+     <div class="trow"><span class="teamlink" data-team="${esc(g.ext)}">${esc(g.ext)}</span><span>-</span></div>
+     ${g.dtObj && !isNaN(g.dtObj) ? `<div class="venue">${fmtTime(g.dtObj)}</div>` : ''}
+    </div>
+   </div>`;
+  });
+  h += `</div>`;
+ }
+
+ return h;
+}
+
 function render(){
- document.getElementById("main").innerHTML = currentMatch ? viewMatch(currentMatch)
+ document.getElementById("main").innerHTML = currentTeam ? viewTeam(currentTeam)
+  : currentMatch ? viewMatch(currentMatch)
   : currentTab==="cal" ? viewCal() : currentTab==="rank" ? viewRank() : viewClub();
- [...document.querySelectorAll("nav button")].forEach(b=>b.classList.toggle("active", !currentMatch && b.dataset.tab===currentTab));
+ [...document.querySelectorAll("nav button")].forEach(b=>b.classList.toggle("active", !currentMatch && !currentTeam && b.dataset.tab===currentTab));
  document.getElementById("avatarBtn").textContent = initials(ME);
  const unread = notifs.filter(n=>!n.lu).length;
  const badge = document.getElementById("bellBadge");
@@ -883,14 +985,14 @@ function render(){
 
  appliqCouleursCalendrier();
 
- if(currentTab==="cal" && !currentMatch){
+ if(currentTab==="cal" && !currentMatch && !currentTeam){
   if(savedScroll!==null){ try{ window.scrollTo(0, savedScroll); }catch(_){} savedScroll = null; }
   else { const nm = document.getElementById("nextMatch"); if(nm) nm.scrollIntoView({block:"center"}); }
  }
 }
 
 function appliqCouleursCalendrier(){
- if(currentTab !== "cal" || currentMatch) return;
+ if(currentTab !== "cal" || currentMatch || currentTeam) return;
  document.querySelectorAll("[data-color-match]").forEach(el => {
   const dbId = el.dataset.colorMatch;
   if(!dbId) return;
@@ -915,7 +1017,7 @@ function appliqCouleursCalendrier(){
 }
 
 let navDepth = 0, overlay = null, pendingTab = null, savedScroll = null;
-const uiState = ()=>({d:navDepth, tab:currentTab, match:currentMatch?currentMatch.id:null, overlay,
+const uiState = ()=>({d:navDepth, tab:currentTab, match:currentMatch?currentMatch.id:null, team:currentTeam, overlay,
   modal: !!document.querySelector(".modalbg") || document.getElementById("sheet").classList.contains("open")});
 function navPush(){ navDepth++; try{ history.pushState(uiState(), ""); return true; }catch(_){ navDepth--; return false; } }
 function navReplace(){ try{ history.replaceState(uiState(), ""); }catch(_){} }
@@ -923,29 +1025,40 @@ function navBack(direct){ if(navDepth>0) history.back(); else direct(); }
 function closeSheet(){ document.getElementById("sheet").classList.remove("open"); document.getElementById("ov2").classList.remove("open"); }
 window.addEventListener("popstate", e=>{
  if(!ME) return;
- const st = e.state || {d:0, tab:"cal", match:null, overlay:null, modal:false};
+ const st = e.state || {d:0, tab:"cal", match:null, team:null, overlay:null, modal:false};
  navDepth = st.d || 0;
  if(!st.modal){ document.querySelectorAll(".modalbg").forEach(x=>x.remove()); closeSheet(); }
  document.getElementById("notifOv").classList.remove("open"); document.getElementById("profOv").classList.remove("open"); overlay = null;
  currentTab = st.tab || "cal";
  currentMatch = st.match ? (matches.find(m=>m.id===st.match) || null) : null;
+ currentTeam = st.team || null;
  render();
  if(pendingTab){ const t = pendingTab; pendingTab = null; if(t!=="cal") goTab(t); }
 });
 function goTab(t){
  savedScroll = null;
- if(currentMatch){
+ if(currentMatch || currentTeam){
   if(navDepth>0){ pendingTab = t; history.go(-navDepth); return; }
   currentMatch = null;
+  currentTeam = null;
  }
  if(t===currentTab){ render(); }
  else if(t==="cal"){ if(navDepth>0){ history.back(); return; } currentTab = "cal"; render(); }
  else { currentTab = t; if(navDepth===0) navPush(); else navReplace(); render(); }
- if(currentTab==="club") refreshClubStats().then(()=>{ if(currentTab==="club" && !currentMatch) render(); });
+ if(currentTab==="club") refreshClubStats().then(()=>{ if(currentTab==="club" && !currentMatch && !currentTeam) render(); });
+}
+function openTeam(teamName){
+ if(!teamName || teamName === currentTeam) return;
+ if(!currentMatch && !currentTeam && currentTab==="cal") savedScroll = window.scrollY;
+ currentTeam = teamName;
+ render();
+ navPush();
+ try{ window.scrollTo(0,0); }catch(_){}
 }
 async function openMatch(m, {replace=false}={}){
  if(!m) return;
- if(!currentMatch && currentTab==="cal") savedScroll = window.scrollY;
+ if(!currentMatch && !currentTeam && currentTab==="cal") savedScroll = window.scrollY;
+ currentTeam = null;
  currentMatch = m; render();
  if(replace) navReplace(); else navPush();
  try{ window.scrollTo(0,0); }catch(_){}
@@ -969,7 +1082,8 @@ if("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("messa
 
 function bind(){
  document.querySelectorAll("[data-open]").forEach(el=>el.onclick=()=>openMatch(matches.find(m=>m.id==el.dataset.open)));
- const bk=document.querySelector("[data-back]"); if(bk) bk.onclick=()=>navBack(()=>{ currentMatch=null; render(); });
+ document.querySelectorAll("[data-team]").forEach(el=>el.onclick=e=>{ e.stopPropagation(); openTeam(el.dataset.team); });
+ const bk=document.querySelector("[data-back]"); if(bk) bk.onclick=()=>navBack(()=>{ if(currentTeam){ currentTeam=null; } else { currentMatch=null; } render(); });
  document.querySelectorAll("[data-pres]").forEach(b=>b.onclick=()=>setPresence(currentMatch, b.dataset.pres));
  document.querySelectorAll("[data-mgr-pres]").forEach(b=>b.onclick=()=>setPresenceManager(currentMatch, b.dataset.mgrPres, b.dataset.mgrVal));
  const btnRappel = document.getElementById("btnRappelRetardataires");
