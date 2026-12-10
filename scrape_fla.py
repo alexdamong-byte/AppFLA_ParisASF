@@ -142,123 +142,169 @@ def parse_classement():
 
 def parse_championnat_matchs(equipes_poule):
     """Récupère l'ensemble des rencontres de toutes les équipes du championnat
-    en parcourant toutes les journées (?season=...&journee=N)."""
+    avec leurs dates exactes depuis les pages d'équipes (/teams/{id}) et/ou /journees."""
     all_matches = {}
     mois_alt = "|".join(MOIS)
+    norm_key = lambda s: re.sub(r"[^A-Z0-9]", "", (s or "").upper())
+
+    equipes_triees = sorted({e.strip() for e in equipes_poule if e.strip()}, key=len, reverse=True)
+    equipes_map = {norm_key(e): e for e in equipes_triees}
+
+    # 1. Collecte des liens /teams/{id} depuis la page du classement et la page des journées
+    team_urls = {}
+    for page_url in (
+        f"{BASE}/championships/{CHAMPIONSHIP_ID}/rankings?season={SEASON_ID}",
+        f"{BASE}/championships/{CHAMPIONSHIP_ID}/journees?season={SEASON_ID}",
+    ):
+        try:
+            _, s_page = get_text_lines(page_url)
+            for a in s_page.find_all("a", href=True):
+                m_href = re.search(r"/teams/(\d+)", a["href"])
+                if not m_href:
+                    continue
+                tid = int(m_href.group(1))
+                txt_a = a.get_text(" ", strip=True)
+                nk = norm_key(txt_a)
+                if nk in equipes_map:
+                    team_urls[equipes_map[nk]] = tid
+                else:
+                    # Cherche dans le texte parent ou voisin si le lien est sur une icône/badge
+                    parent_txt = a.parent.get_text(" ", strip=True) if a.parent else ""
+                    for eq in equipes_triees:
+                        if eq.upper() in txt_a.upper() or eq.upper() in parent_txt.upper():
+                            team_urls.setdefault(eq, tid)
+                            break
+        except Exception:
+            continue
+
+    # Assure la présence de PARIS ASF
+    for eq in equipes_triees:
+        if norm_key(eq) == "PARISASF":
+            team_urls.setdefault(eq, TEAM_ID)
+
+    # 2. Extraction fiable depuis chaque page /teams/{id} (chaque match y a sa propre date exacte)
+    pat_team = re.compile(
+        r"(Coupe|Championnat)\s+(.*?)\s+(?:Domicile|Extérieur)\s+"
+        r"(Reçoit|Se déplace chez)\s+(.*?)\s+"
+        rf"(?:{JOURS})\.\s*(\d{{1,2}})\s+({mois_alt})\.?\s+(\d{{4}})[\s·]+"
+        r"(\d{1,2})h(\d{2})(?:[\s·]+(.*?))?\s+"
+        r"(?:(\d+)\s*[–-]\s*(\d+)\s*[VDN]|À jouer|Reporté|A jouer)"
+    )
+
+    for eq_nom, tid in team_urls.items():
+        try:
+            _, s_team = get_text_lines(f"{BASE}/teams/{tid}")
+            txt_t = re.sub(r"\s+", " ", s_team.get_text(" ")).strip()
+            st_i = txt_t.index("Toutes les rencontres de la saison") if "Toutes les rencontres de la saison" in txt_t else 0
+            sec = txt_t[st_i:]
+            for m in pat_team.finditer(sec):
+                comp_type, comp_name, sens, opponent, d, mo, y, hh, mm, venue, own, opp = m.groups()
+                if comp_type != "Championnat":
+                    continue
+                opp_clean = opponent.strip()
+                opp_key = norm_key(opp_clean)
+                opp_canon = equipes_map.get(opp_key, opp_clean)
+                recoit = (sens == "Reçoit")
+                dom = eq_nom if recoit else opp_canon
+                ext = opp_canon if recoit else eq_nom
+                date_iso = f"{y}-{MOIS[mo]:02d}-{int(d):02d}T{int(hh):02d}:{mm}:00"
+                if own is not None:
+                    own_i, opp_i = int(own), int(opp)
+                    score = [own_i, opp_i] if recoit else [opp_i, own_i]
+                    statut = "past"
+                else:
+                    score, statut = None, "upcoming"
+                jm = re.search(r"Journée\s*(\d+)", comp_name)
+                j_num = int(jm.group(1)) if jm else None
+                key = f"{j_num or ''}|{norm_key(dom)}|{norm_key(ext)}"
+                entry = {
+                    "journee": j_num,
+                    "domicile": dom,
+                    "exterieur": ext,
+                    "date": date_iso,
+                    "score": score,
+                    "statut": statut,
+                }
+                prev = all_matches.get(key)
+                if not prev:
+                    all_matches[key] = entry
+                else:
+                    if entry.get("date") and (not prev.get("date") or prev["date"].endswith("T00:00:00")):
+                        prev["date"] = entry["date"]
+                    if prev.get("score") is None and entry.get("score") is not None:
+                        prev["score"] = entry["score"]
+                        prev["statut"] = "past"
+        except Exception:
+            continue
+
+    # 3. Complément via /journees?season=2&journee=N pour les rencontres non couvertes par les liens d'équipes
     date_pat = re.compile(rf"(?:{JOURS})\.\s*(\d{{1,2}})\s+({mois_alt})\.?\s+(\d{{4}})")
     time_pat = re.compile(r"(\d{1,2})h(\d{2})")
     score_inline_pat = re.compile(r"^(\d+)\s*[–-]\s*(\d+)$")
 
-    equipes_triees = sorted({e.strip() for e in equipes_poule if e.strip()}, key=len, reverse=True)
-    equipes_map = {e.upper(): e for e in equipes_triees}
-
-    def extraire_depuis_lignes(lines, journee_forcee=None):
-        current_journee = journee_forcee
-        current_date = ""
-        i = 0
-        while i < len(lines):
-            line = lines[i]
-
-            jm = re.match(r"^Journée\s*(\d+)", line, re.IGNORECASE)
-            if jm:
-                current_journee = int(jm.group(1))
-                current_date = ""
-                i += 1
-                continue
-
-            dm = date_pat.search(line)
-            if dm and len(line) < 40:
-                d, mo, y = dm.groups()
-                current_date = f"{y}-{MOIS[mo]:02d}-{int(d):02d}"
-                i += 1
-                continue
-
-            lu = line.upper()
-            if lu in equipes_map:
-                dom = equipes_map[lu]
-                window = lines[i+1 : i+7]
-                ext = None
-                score = None
-                heure = ""
-                date_match = current_date
-                consumed = 1
-
-                for offset, w in enumerate(window, start=1):
-                    wu = w.upper()
-                    dm_w = date_pat.search(w)
-                    if dm_w:
-                        d, mo, y = dm_w.groups()
-                        date_match = f"{y}-{MOIS[mo]:02d}-{int(d):02d}"
-                    tm_w = time_pat.search(w)
-                    if tm_w:
-                        heure = f"T{int(tm_w.group(1)):02d}:{tm_w.group(2)}:00"
-                    sm = score_inline_pat.match(w)
-                    if sm:
-                        score = [int(sm.group(1)), int(sm.group(2))]
-                        continue
-                    if w.isdigit() and offset + 2 <= len(window) and window[offset] in ("-", "–") and window[offset+1].isdigit():
-                        score = [int(w), int(window[offset+1])]
-                        continue
-                    if wu in equipes_map and equipes_map[wu] != dom:
-                        ext = equipes_map[wu]
-                        consumed = offset + 1
-                        if offset < len(window):
-                            sm_after = score_inline_pat.match(window[offset])
-                            if sm_after:
-                                score = [int(sm_after.group(1)), int(sm_after.group(2))]
-                                consumed += 1
-                        break
-
-                if ext:
-                    d_iso = (date_match + (heure or "T00:00:00")) if date_match else ""
-                    key = f"{current_journee or ''}|{dom}|{ext}"
-                    entry = {
-                        "journee": current_journee,
-                        "domicile": dom,
-                        "exterieur": ext,
-                        "date": d_iso,
-                        "score": score,
-                        "statut": "past" if score is not None else "upcoming",
-                    }
-                    prev = all_matches.get(key)
-                    if not prev:
-                        all_matches[key] = entry
-                    else:
-                        if not prev.get("date") and entry.get("date"):
-                            prev["date"] = entry["date"]
-                        if prev.get("score") is None and entry.get("score") is not None:
-                            prev["score"] = entry["score"]
-                            prev["statut"] = "past"
-                    # Réinitialise current_date après chaque match pour éviter qu'une date précédente ne fuite vers un match sans date propre
-                    current_date = ""
-                    i += consumed
-                    continue
-
-            i += 1
-
-    # 1. Parcours journée par journée (?season=2&journee=1..30)
-    nb_equipes = max(len(equipes_triees), 12)
-    max_journees = max(nb_equipes * 2 + 4, 26)
-    journées_vues = 0
-    for j_num in range(1, max_journees + 1):
+    for j_num in range(1, 27):
         try:
             lines_j, _ = get_text_lines(f"{BASE}/championships/{CHAMPIONSHIP_ID}/journees?season={SEASON_ID}&journee={j_num}")
-            avant = len(all_matches)
-            extraire_depuis_lignes(lines_j, journee_forcee=j_num)
-            if len(all_matches) > avant:
-                journées_vues += 1
-            elif journées_vues >= 2 and j_num > journées_vues + 4:
-                break
+            current_date = ""
+            i = 0
+            while i < len(lines_j):
+                line = lines_j[i]
+                dm = date_pat.search(line)
+                if dm and len(line) < 40:
+                    d, mo, y = dm.groups()
+                    current_date = f"{y}-{MOIS[mo]:02d}-{int(d):02d}"
+                    i += 1
+                    continue
+
+                nk = norm_key(line)
+                if nk in equipes_map:
+                    dom = equipes_map[nk]
+                    window = lines_j[i+1 : i+7]
+                    ext = None
+                    score = None
+                    heure = ""
+                    date_match = current_date
+                    consumed = 1
+                    for offset, w in enumerate(window, start=1):
+                        dm_w = date_pat.search(w)
+                        if dm_w:
+                            d, mo, y = dm_w.groups()
+                            date_match = f"{y}-{MOIS[mo]:02d}-{int(d):02d}"
+                        tm_w = time_pat.search(w)
+                        if tm_w:
+                            heure = f"T{int(tm_w.group(1)):02d}:{tm_w.group(2)}:00"
+                        sm = score_inline_pat.match(w)
+                        if sm:
+                            score = [int(sm.group(1)), int(sm.group(2))]
+                            continue
+                        w_nk = norm_key(w)
+                        if w_nk in equipes_map and equipes_map[w_nk] != dom:
+                            ext = equipes_map[w_nk]
+                            consumed = offset + 1
+                            if offset < len(window):
+                                sm_after = score_inline_pat.match(window[offset])
+                                if sm_after:
+                                    score = [int(sm_after.group(1)), int(sm_after.group(2))]
+                                    consumed += 1
+                            break
+                    if ext:
+                        d_iso = (date_match + (heure or "T00:00:00")) if date_match else ""
+                        key = f"{j_num}|{norm_key(dom)}|{norm_key(ext)}"
+                        if key not in all_matches:
+                            all_matches[key] = {
+                                "journee": j_num,
+                                "domicile": dom,
+                                "exterieur": ext,
+                                "date": d_iso,
+                                "score": score,
+                                "statut": "past" if score is not None else "upcoming",
+                            }
+                        current_date = ""
+                        i += consumed
+                        continue
+                i += 1
         except Exception:
             continue
-
-    # 2. Complément via la page globale /journees si nécessaire
-    if not all_matches:
-        try:
-            lines_all, _ = get_text_lines(f"{BASE}/championships/{CHAMPIONSHIP_ID}/journees?season={SEASON_ID}")
-            extraire_depuis_lignes(lines_all)
-        except Exception:
-            pass
 
     res = list(all_matches.values())
     res.sort(key=lambda x: (x["journee"] or 999, x["date"] or ""))
