@@ -56,6 +56,14 @@
     "perdus": 2
   },
   {
+    "equipe": "PARIS ASF",
+    "points": 14,
+    "joues": 5,
+    "gagnes": 3,
+    "nuls": 0,
+    "perdus": 2
+  },
+  {
     "equipe": "FC PARIS CLICHY B",
     "points": 13,
     "joues": 6,
@@ -80,14 +88,6 @@
     "perdus": 3
   },
   {
-    "equipe": "PARIS ASF",
-    "points": 10,
-    "joues": 4,
-    "gagnes": 2,
-    "nuls": 0,
-    "perdus": 2
-  },
-  {
     "equipe": "PAZIZOU FC A",
     "points": 10,
     "joues": 6,
@@ -106,9 +106,9 @@
   {
     "equipe": "PANAMPRIDE FC C",
     "points": 0,
-    "joues": 5,
+    "joues": 6,
     "gagnes": 1,
     "nuls": 0,
-    "perdus": 4
+    "perdus": 5
   }
 ]
