@@ -921,9 +921,8 @@ function viewTeam(teamName){
    normCompact(m.away) === normCompact(ext) &&
    (!g.journee || !m.journee || m.journee === g.journee)
   );
-  const rawDate = (matchedAsf && matchedAsf.dt) || g.date || g.dt || (g.journee ? dateParJournee[g.journee] : null);
+  const rawDate = (matchedAsf && matchedAsf.dt) || g.date || g.dt || null;
   const dtObj = rawDate ? new Date(rawDate) : null;
-  // Considérer une date comme valide si elle a une heure non nulle ou si elle provient de matches.json
   const hasRealTime = !!(dtObj && !isNaN(dtObj.getTime()) && (matchedAsf || dtObj.getHours() !== 0 || dtObj.getMinutes() !== 0));
   const validDate = !!(dtObj && !isNaN(dtObj.getTime()) && (hasRealTime || !g.journee));
   return { ...g, dom, ext, isHome, hasScore, res, dtObj, validDate, hasRealTime };
