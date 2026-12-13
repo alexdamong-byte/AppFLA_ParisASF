@@ -48,6 +48,14 @@
     "perdus": 6
   },
   {
+    "equipe": "FC PARIS CLICHY B",
+    "points": 17,
+    "joues": 7,
+    "gagnes": 3,
+    "nuls": 1,
+    "perdus": 3
+  },
+  {
     "equipe": "ASTEC FC",
     "points": 16,
     "joues": 6,
@@ -62,14 +70,6 @@
     "gagnes": 3,
     "nuls": 0,
     "perdus": 2
-  },
-  {
-    "equipe": "FC PARIS CLICHY B",
-    "points": 13,
-    "joues": 6,
-    "gagnes": 2,
-    "nuls": 1,
-    "perdus": 3
   },
   {
     "equipe": "TECHNIP",
@@ -97,11 +97,11 @@
   },
   {
     "equipe": "PANAMPRIDE FC B",
-    "points": 9,
-    "joues": 7,
+    "points": 10,
+    "joues": 8,
     "gagnes": 0,
     "nuls": 2,
-    "perdus": 5
+    "perdus": 6
   },
   {
     "equipe": "PANAMPRIDE FC C",
