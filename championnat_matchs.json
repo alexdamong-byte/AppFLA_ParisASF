@@ -464,8 +464,11 @@
     "domicile": "PANAMPRIDE FC B",
     "exterieur": "FC PARIS CLICHY B",
     "date": "2026-12-02T21:00:00",
-    "score": null,
-    "statut": "upcoming"
+    "score": [
+      2,
+      6
+    ],
+    "statut": "past"
   },
   {
     "journee": 7,
