@@ -8,6 +8,14 @@
     "perdus": 3
   },
   {
+    "equipe": "FC TIKITACOS",
+    "points": 26,
+    "joues": 8,
+    "gagnes": 6,
+    "nuls": 0,
+    "perdus": 2
+  },
+  {
     "equipe": "LE TIR ASCBB C",
     "points": 25,
     "joues": 7,
@@ -24,14 +32,6 @@
     "perdus": 1
   },
   {
-    "equipe": "FC TIKITACOS",
-    "points": 22,
-    "joues": 7,
-    "gagnes": 5,
-    "nuls": 0,
-    "perdus": 2
-  },
-  {
     "equipe": "LA MEUTE",
     "points": 22,
     "joues": 7,
@@ -40,20 +40,20 @@
     "perdus": 2
   },
   {
+    "equipe": "FC PARIS CLICHY B",
+    "points": 18,
+    "joues": 8,
+    "gagnes": 3,
+    "nuls": 1,
+    "perdus": 4
+  },
+  {
     "equipe": "LA DISTILLERIE FC A",
     "points": 18,
     "joues": 9,
     "gagnes": 3,
     "nuls": 0,
     "perdus": 6
-  },
-  {
-    "equipe": "FC PARIS CLICHY B",
-    "points": 17,
-    "joues": 7,
-    "gagnes": 3,
-    "nuls": 1,
-    "perdus": 3
   },
   {
     "equipe": "ASTEC FC",
