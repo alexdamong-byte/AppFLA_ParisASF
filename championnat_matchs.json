@@ -450,23 +450,23 @@
   },
   {
     "journee": 7,
-    "domicile": "LA DISTILLERIE FC A",
-    "exterieur": "ASTEC FC",
-    "date": "2026-12-02T21:00:00",
-    "score": [
-      2,
-      1
-    ],
-    "statut": "past"
-  },
-  {
-    "journee": 7,
     "domicile": "PANAMPRIDE FC B",
     "exterieur": "FC PARIS CLICHY B",
     "date": "2026-12-02T21:00:00",
     "score": [
       2,
       6
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 7,
+    "domicile": "LA DISTILLERIE FC A",
+    "exterieur": "ASTEC FC",
+    "date": "2026-12-02T21:00:00",
+    "score": [
+      2,
+      1
     ],
     "statut": "past"
   },
@@ -587,8 +587,11 @@
     "domicile": "FC TIKITACOS",
     "exterieur": "FC PARIS CLICHY B",
     "date": "2026-12-14T19:30:00",
-    "score": null,
-    "statut": "upcoming"
+    "score": [
+      10,
+      4
+    ],
+    "statut": "past"
   },
   {
     "journee": 9,
@@ -1062,16 +1065,16 @@
   },
   {
     "journee": 17,
-    "domicile": "UAC PARIS 12",
-    "exterieur": "PANAMPRIDE FC C",
+    "domicile": "LA DISTILLERIE FC A",
+    "exterieur": "FC TIKITACOS",
     "date": "2027-03-17T21:00:00",
     "score": null,
     "statut": "upcoming"
   },
   {
     "journee": 17,
-    "domicile": "LA DISTILLERIE FC A",
-    "exterieur": "FC TIKITACOS",
+    "domicile": "UAC PARIS 12",
+    "exterieur": "PANAMPRIDE FC C",
     "date": "2027-03-17T21:00:00",
     "score": null,
     "statut": "upcoming"
@@ -1462,16 +1465,16 @@
   },
   {
     "journee": 24,
-    "domicile": "UAC PARIS 12",
-    "exterieur": "FC PARIS CLICHY B",
+    "domicile": "LA MEUTE",
+    "exterieur": "FC TIKITACOS",
     "date": "2027-05-19T21:00:00",
     "score": null,
     "statut": "upcoming"
   },
   {
     "journee": 24,
-    "domicile": "LA MEUTE",
-    "exterieur": "FC TIKITACOS",
+    "domicile": "UAC PARIS 12",
+    "exterieur": "FC PARIS CLICHY B",
     "date": "2027-05-19T21:00:00",
     "score": null,
     "statut": "upcoming"
@@ -1510,16 +1513,16 @@
   },
   {
     "journee": 25,
-    "domicile": "UAC PARIS 12",
-    "exterieur": "PARIS ASF",
+    "domicile": "PANAMPRIDE FC C",
+    "exterieur": "FC TIKITACOS",
     "date": "2027-05-26T21:00:00",
     "score": null,
     "statut": "upcoming"
   },
   {
     "journee": 25,
-    "domicile": "PANAMPRIDE FC C",
-    "exterieur": "FC TIKITACOS",
+    "domicile": "UAC PARIS 12",
+    "exterieur": "PARIS ASF",
     "date": "2027-05-26T21:00:00",
     "score": null,
     "statut": "upcoming"
