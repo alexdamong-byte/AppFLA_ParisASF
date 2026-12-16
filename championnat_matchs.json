@@ -598,8 +598,11 @@
     "domicile": "LA DISTILLERIE FC C",
     "exterieur": "LE TIR ASCBB C",
     "date": "2026-12-15T19:30:00",
-    "score": null,
-    "statut": "upcoming"
+    "score": [
+      1,
+      4
+    ],
+    "statut": "past"
   },
   {
     "journee": 9,
