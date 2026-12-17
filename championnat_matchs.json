@@ -609,24 +609,33 @@
     "domicile": "UAC PARIS 12",
     "exterieur": "PAZIZOU FC A",
     "date": "2026-12-16T21:00:00",
-    "score": null,
-    "statut": "upcoming"
+    "score": [
+      2,
+      6
+    ],
+    "statut": "past"
   },
   {
     "journee": 9,
     "domicile": "PANAMPRIDE FC B",
     "exterieur": "LA MEUTE",
     "date": "2026-12-16T21:00:00",
-    "score": null,
-    "statut": "upcoming"
+    "score": [
+      2,
+      5
+    ],
+    "statut": "past"
   },
   {
     "journee": 9,
     "domicile": "LA DISTILLERIE FC A",
     "exterieur": "PANAMPRIDE FC C",
     "date": "2026-12-16T21:00:00",
-    "score": null,
-    "statut": "upcoming"
+    "score": [
+      2,
+      5
+    ],
+    "statut": "past"
   },
   {
     "journee": 9,
