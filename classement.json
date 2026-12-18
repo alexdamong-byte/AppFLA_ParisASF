@@ -8,6 +8,14 @@
     "perdus": 1
   },
   {
+    "equipe": "UAC PARIS 12",
+    "points": 29,
+    "joues": 8,
+    "gagnes": 7,
+    "nuls": 0,
+    "perdus": 1
+  },
+  {
     "equipe": "CLAN TETARD FC",
     "points": 27,
     "joues": 9,
@@ -24,20 +32,20 @@
     "perdus": 2
   },
   {
-    "equipe": "UAC PARIS 12",
-    "points": 25,
-    "joues": 7,
-    "gagnes": 6,
-    "nuls": 0,
-    "perdus": 1
+    "equipe": "LA MEUTE",
+    "points": 24,
+    "joues": 8,
+    "gagnes": 5,
+    "nuls": 1,
+    "perdus": 2
   },
   {
-    "equipe": "LA MEUTE",
-    "points": 22,
-    "joues": 7,
-    "gagnes": 5,
+    "equipe": "LA DISTILLERIE FC A",
+    "points": 19,
+    "joues": 10,
+    "gagnes": 3,
     "nuls": 0,
-    "perdus": 2
+    "perdus": 7
   },
   {
     "equipe": "FC PARIS CLICHY B",
@@ -46,14 +54,6 @@
     "gagnes": 3,
     "nuls": 1,
     "perdus": 4
-  },
-  {
-    "equipe": "LA DISTILLERIE FC A",
-    "points": 18,
-    "joues": 9,
-    "gagnes": 3,
-    "nuls": 0,
-    "perdus": 6
   },
   {
     "equipe": "ASTEC FC",
@@ -72,12 +72,28 @@
     "perdus": 2
   },
   {
+    "equipe": "PANAMPRIDE FC C",
+    "points": 0,
+    "joues": 7,
+    "gagnes": 2,
+    "nuls": 0,
+    "perdus": 5
+  },
+  {
     "equipe": "LA DISTILLERIE FC C",
     "points": 12,
     "joues": 6,
     "gagnes": 2,
     "nuls": 0,
     "perdus": 4
+  },
+  {
+    "equipe": "PANAMPRIDE FC B",
+    "points": 12,
+    "joues": 9,
+    "gagnes": 0,
+    "nuls": 3,
+    "perdus": 6
   },
   {
     "equipe": "TECHNIP",
@@ -89,26 +105,10 @@
   },
   {
     "equipe": "PAZIZOU FC A",
-    "points": 10,
-    "joues": 6,
+    "points": 11,
+    "joues": 7,
     "gagnes": 1,
     "nuls": 1,
-    "perdus": 4
-  },
-  {
-    "equipe": "PANAMPRIDE FC B",
-    "points": 10,
-    "joues": 8,
-    "gagnes": 0,
-    "nuls": 2,
-    "perdus": 6
-  },
-  {
-    "equipe": "PANAMPRIDE FC C",
-    "points": 0,
-    "joues": 6,
-    "gagnes": 1,
-    "nuls": 0,
     "perdus": 5
   }
 ]
