@@ -78,14 +78,6 @@
   },
   {
     "journee": 2,
-    "domicile": "ASTEC FC",
-    "exterieur": "PANAMPRIDE FC C",
-    "date": "",
-    "score": null,
-    "statut": "upcoming"
-  },
-  {
-    "journee": 2,
     "domicile": "FC TIKITACOS",
     "exterieur": "LA DISTILLERIE FC C",
     "date": "2026-10-19T19:30:00",
@@ -151,6 +143,14 @@
     "statut": "past"
   },
   {
+    "journee": 2,
+    "domicile": "ASTEC FC",
+    "exterieur": "PANAMPRIDE FC C",
+    "date": "2027-06-10T20:30:00",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
     "journee": 3,
     "domicile": "LE TIR ASCBB C",
     "exterieur": "FC PARIS CLICHY B",
@@ -174,23 +174,23 @@
   },
   {
     "journee": 3,
-    "domicile": "LA DISTILLERIE FC A",
-    "exterieur": "CLAN TETARD FC",
-    "date": "2026-11-04T21:00:00",
-    "score": [
-      1,
-      4
-    ],
-    "statut": "past"
-  },
-  {
-    "journee": 3,
     "domicile": "UAC PARIS 12",
     "exterieur": "PANAMPRIDE FC B",
     "date": "2026-11-04T21:00:00",
     "score": [
       2,
       1
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 3,
+    "domicile": "LA DISTILLERIE FC A",
+    "exterieur": "CLAN TETARD FC",
+    "date": "2026-11-04T21:00:00",
+    "score": [
+      1,
+      4
     ],
     "statut": "past"
   },
@@ -365,14 +365,6 @@
   },
   {
     "journee": 6,
-    "domicile": "PAZIZOU FC A",
-    "exterieur": "PANAMPRIDE FC B",
-    "date": "",
-    "score": null,
-    "statut": "upcoming"
-  },
-  {
-    "journee": 6,
     "domicile": "FC TIKITACOS",
     "exterieur": "CLAN TETARD FC",
     "date": "2026-11-23T19:30:00",
@@ -428,6 +420,17 @@
   },
   {
     "journee": 6,
+    "domicile": "PAZIZOU FC A",
+    "exterieur": "PANAMPRIDE FC B",
+    "date": "2026-11-25T21:00:00",
+    "score": [
+      3,
+      3
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 6,
     "domicile": "ASTEC FC",
     "exterieur": "PARIS ASF",
     "date": "2027-01-14T20:30:00",
@@ -447,23 +450,23 @@
   },
   {
     "journee": 7,
-    "domicile": "PANAMPRIDE FC B",
-    "exterieur": "FC PARIS CLICHY B",
-    "date": "2026-12-02T21:00:00",
-    "score": [
-      2,
-      6
-    ],
-    "statut": "past"
-  },
-  {
-    "journee": 7,
     "domicile": "LA DISTILLERIE FC A",
     "exterieur": "ASTEC FC",
     "date": "2026-12-02T21:00:00",
     "score": [
       2,
       1
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 7,
+    "domicile": "PANAMPRIDE FC B",
+    "exterieur": "FC PARIS CLICHY B",
+    "date": "2026-12-02T21:00:00",
+    "score": [
+      2,
+      6
     ],
     "statut": "past"
   },
@@ -502,14 +505,6 @@
     "domicile": "LA DISTILLERIE FC C",
     "exterieur": "PANAMPRIDE FC C",
     "date": "2027-06-16T20:00:00",
-    "score": null,
-    "statut": "upcoming"
-  },
-  {
-    "journee": 8,
-    "domicile": "PANAMPRIDE FC B",
-    "exterieur": "ASTEC FC",
-    "date": "",
     "score": null,
     "statut": "upcoming"
   },
@@ -554,6 +549,17 @@
     "score": [
       5,
       2
+    ],
+    "statut": "past"
+  },
+  {
+    "journee": 8,
+    "domicile": "PANAMPRIDE FC B",
+    "exterieur": "ASTEC FC",
+    "date": "2026-12-09T21:00:00",
+    "score": [
+      5,
+      5
     ],
     "statut": "past"
   },
@@ -604,8 +610,8 @@
     "exterieur": "PAZIZOU FC A",
     "date": "2026-12-16T21:00:00",
     "score": [
-      2,
-      6
+      7,
+      0
     ],
     "statut": "past"
   },
@@ -615,8 +621,8 @@
     "exterieur": "LA MEUTE",
     "date": "2026-12-16T21:00:00",
     "score": [
-      2,
-      5
+      3,
+      3
     ],
     "statut": "past"
   },
@@ -627,7 +633,7 @@
     "date": "2026-12-16T21:00:00",
     "score": [
       2,
-      5
+      3
     ],
     "statut": "past"
   },
@@ -649,14 +655,6 @@
   },
   {
     "journee": 10,
-    "domicile": "PANAMPRIDE FC C",
-    "exterieur": "PANAMPRIDE FC B",
-    "date": "",
-    "score": null,
-    "statut": "upcoming"
-  },
-  {
-    "journee": 10,
     "domicile": "LE TIR ASCBB C",
     "exterieur": "PARIS ASF",
     "date": "2027-01-19T19:30:00",
@@ -673,16 +671,16 @@
   },
   {
     "journee": 10,
-    "domicile": "LA MEUTE",
-    "exterieur": "CLAN TETARD FC",
+    "domicile": "LA DISTILLERIE FC C",
+    "exterieur": "UAC PARIS 12",
     "date": "2027-01-20T21:00:00",
     "score": null,
     "statut": "upcoming"
   },
   {
     "journee": 10,
-    "domicile": "LA DISTILLERIE FC C",
-    "exterieur": "UAC PARIS 12",
+    "domicile": "LA MEUTE",
+    "exterieur": "CLAN TETARD FC",
     "date": "2027-01-20T21:00:00",
     "score": null,
     "statut": "upcoming"
@@ -697,17 +695,17 @@
   },
   {
     "journee": 10,
-    "domicile": "ASTEC FC",
-    "exterieur": "FC TIKITACOS",
-    "date": "2027-06-17T20:30:00",
+    "domicile": "PANAMPRIDE FC C",
+    "exterieur": "PANAMPRIDE FC B",
+    "date": "2027-01-20T21:00:00",
     "score": null,
     "statut": "upcoming"
   },
   {
-    "journee": 11,
-    "domicile": "PAZIZOU FC A",
-    "exterieur": "ASTEC FC",
-    "date": "",
+    "journee": 10,
+    "domicile": "ASTEC FC",
+    "exterieur": "FC TIKITACOS",
+    "date": "2027-06-17T20:30:00",
     "score": null,
     "statut": "upcoming"
   },
@@ -739,6 +737,14 @@
     "journee": 11,
     "domicile": "FC PARIS CLICHY B",
     "exterieur": "UAC PARIS 12",
+    "date": "2027-01-27T21:00:00",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 11,
+    "domicile": "PAZIZOU FC A",
+    "exterieur": "ASTEC FC",
     "date": "2027-01-27T21:00:00",
     "score": null,
     "statut": "upcoming"
@@ -817,14 +823,6 @@
   },
   {
     "journee": 13,
-    "domicile": "PANAMPRIDE FC C",
-    "exterieur": "PAZIZOU FC A",
-    "date": "",
-    "score": null,
-    "statut": "upcoming"
-  },
-  {
-    "journee": 13,
     "domicile": "CLAN TETARD FC",
     "exterieur": "LE TIR ASCBB C",
     "date": "2027-02-16T19:30:00",
@@ -859,6 +857,14 @@
     "journee": 13,
     "domicile": "LA DISTILLERIE FC A",
     "exterieur": "PARIS ASF",
+    "date": "2027-02-17T21:00:00",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 13,
+    "domicile": "PANAMPRIDE FC C",
+    "exterieur": "PAZIZOU FC A",
     "date": "2027-02-17T21:00:00",
     "score": null,
     "statut": "upcoming"
@@ -929,14 +935,6 @@
   },
   {
     "journee": 15,
-    "domicile": "PANAMPRIDE FC C",
-    "exterieur": "ASTEC FC",
-    "date": "",
-    "score": null,
-    "statut": "upcoming"
-  },
-  {
-    "journee": 15,
     "domicile": "LE TIR ASCBB C",
     "exterieur": "PAZIZOU FC A",
     "date": "2027-03-02T19:30:00",
@@ -971,6 +969,14 @@
     "journee": 15,
     "domicile": "LA DISTILLERIE FC A",
     "exterieur": "PANAMPRIDE FC B",
+    "date": "2027-03-03T21:00:00",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 15,
+    "domicile": "PANAMPRIDE FC C",
+    "exterieur": "ASTEC FC",
     "date": "2027-03-03T21:00:00",
     "score": null,
     "statut": "upcoming"
@@ -1063,6 +1069,14 @@
   },
   {
     "journee": 17,
+    "domicile": "UAC PARIS 12",
+    "exterieur": "PANAMPRIDE FC C",
+    "date": "2027-03-17T21:00:00",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 17,
     "domicile": "PANAMPRIDE FC B",
     "exterieur": "CLAN TETARD FC",
     "date": "2027-03-17T21:00:00",
@@ -1073,14 +1087,6 @@
     "journee": 17,
     "domicile": "LA DISTILLERIE FC A",
     "exterieur": "FC TIKITACOS",
-    "date": "2027-03-17T21:00:00",
-    "score": null,
-    "statut": "upcoming"
-  },
-  {
-    "journee": 17,
-    "domicile": "UAC PARIS 12",
-    "exterieur": "PANAMPRIDE FC C",
     "date": "2027-03-17T21:00:00",
     "score": null,
     "statut": "upcoming"
@@ -1159,14 +1165,6 @@
   },
   {
     "journee": 19,
-    "domicile": "PANAMPRIDE FC B",
-    "exterieur": "PAZIZOU FC A",
-    "date": "",
-    "score": null,
-    "statut": "upcoming"
-  },
-  {
-    "journee": 19,
     "domicile": "LA DISTILLERIE FC C",
     "exterieur": "LA MEUTE",
     "date": "2027-01-13T20:00:00",
@@ -1193,6 +1191,14 @@
     "journee": 19,
     "domicile": "LA DISTILLERIE FC A",
     "exterieur": "FC PARIS CLICHY B",
+    "date": "2027-03-31T21:00:00",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 19,
+    "domicile": "PANAMPRIDE FC B",
+    "exterieur": "PAZIZOU FC A",
     "date": "2027-03-31T21:00:00",
     "score": null,
     "statut": "upcoming"
@@ -1239,16 +1245,16 @@
   },
   {
     "journee": 20,
-    "domicile": "PAZIZOU FC A",
-    "exterieur": "CLAN TETARD FC",
+    "domicile": "FC TIKITACOS",
+    "exterieur": "UAC PARIS 12",
     "date": "2027-04-14T21:00:00",
     "score": null,
     "statut": "upcoming"
   },
   {
     "journee": 20,
-    "domicile": "FC TIKITACOS",
-    "exterieur": "UAC PARIS 12",
+    "domicile": "PAZIZOU FC A",
+    "exterieur": "CLAN TETARD FC",
     "date": "2027-04-14T21:00:00",
     "score": null,
     "statut": "upcoming"
@@ -1266,14 +1272,6 @@
     "domicile": "PANAMPRIDE FC C",
     "exterieur": "LA DISTILLERIE FC C",
     "date": "2027-04-14T21:00:00",
-    "score": null,
-    "statut": "upcoming"
-  },
-  {
-    "journee": 21,
-    "domicile": "ASTEC FC",
-    "exterieur": "PANAMPRIDE FC B",
-    "date": "",
     "score": null,
     "statut": "upcoming"
   },
@@ -1322,6 +1320,14 @@
     "domicile": "CLAN TETARD FC",
     "exterieur": "FC PARIS CLICHY B",
     "date": "2027-04-22T20:00:00",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 21,
+    "domicile": "ASTEC FC",
+    "exterieur": "PANAMPRIDE FC B",
+    "date": "2027-04-22T20:30:00",
     "score": null,
     "statut": "upcoming"
   },
@@ -1383,14 +1389,6 @@
   },
   {
     "journee": 23,
-    "domicile": "PANAMPRIDE FC B",
-    "exterieur": "PANAMPRIDE FC C",
-    "date": "",
-    "score": null,
-    "statut": "upcoming"
-  },
-  {
-    "journee": 23,
     "domicile": "FC TIKITACOS",
     "exterieur": "ASTEC FC",
     "date": "2027-05-10T19:30:00",
@@ -1431,17 +1429,17 @@
   },
   {
     "journee": 23,
-    "domicile": "CLAN TETARD FC",
-    "exterieur": "LA MEUTE",
-    "date": "2027-05-13T20:00:00",
+    "domicile": "PANAMPRIDE FC B",
+    "exterieur": "PANAMPRIDE FC C",
+    "date": "2027-05-12T21:00:00",
     "score": null,
     "statut": "upcoming"
   },
   {
-    "journee": 24,
-    "domicile": "ASTEC FC",
-    "exterieur": "PAZIZOU FC A",
-    "date": "",
+    "journee": 23,
+    "domicile": "CLAN TETARD FC",
+    "exterieur": "LA MEUTE",
+    "date": "2027-05-13T20:00:00",
     "score": null,
     "statut": "upcoming"
   },
@@ -1479,6 +1477,14 @@
   },
   {
     "journee": 24,
+    "domicile": "UAC PARIS 12",
+    "exterieur": "FC PARIS CLICHY B",
+    "date": "2027-05-19T21:00:00",
+    "score": null,
+    "statut": "upcoming"
+  },
+  {
+    "journee": 24,
     "domicile": "LA MEUTE",
     "exterieur": "FC TIKITACOS",
     "date": "2027-05-19T21:00:00",
@@ -1487,9 +1493,9 @@
   },
   {
     "journee": 24,
-    "domicile": "UAC PARIS 12",
-    "exterieur": "FC PARIS CLICHY B",
-    "date": "2027-05-19T21:00:00",
+    "domicile": "ASTEC FC",
+    "exterieur": "PAZIZOU FC A",
+    "date": "2027-05-21T19:30:00",
     "score": null,
     "statut": "upcoming"
   },
@@ -1519,16 +1525,16 @@
   },
   {
     "journee": 25,
-    "domicile": "PANAMPRIDE FC C",
-    "exterieur": "FC TIKITACOS",
+    "domicile": "UAC PARIS 12",
+    "exterieur": "PARIS ASF",
     "date": "2027-05-26T21:00:00",
     "score": null,
     "statut": "upcoming"
   },
   {
     "journee": 25,
-    "domicile": "UAC PARIS 12",
-    "exterieur": "PARIS ASF",
+    "domicile": "PANAMPRIDE FC C",
+    "exterieur": "FC TIKITACOS",
     "date": "2027-05-26T21:00:00",
     "score": null,
     "statut": "upcoming"
@@ -1553,15 +1559,18 @@
     "journee": 26,
     "domicile": "PAZIZOU FC A",
     "exterieur": "PANAMPRIDE FC C",
-    "date": "",
-    "score": null,
-    "statut": "upcoming"
+    "date": "2026-10-28T21:00:00",
+    "score": [
+      0,
+      3
+    ],
+    "statut": "past"
   },
   {
     "journee": 26,
     "domicile": "FC TIKITACOS",
     "exterieur": "TECHNIP",
-    "date": "2027-01-04T20:00:00",
+    "date": "2027-02-08T19:30:00",
     "score": null,
     "statut": "upcoming"
   },
