@@ -17,11 +17,11 @@
   },
   {
     "equipe": "CLAN TETARD FC",
-    "points": 27,
-    "joues": 9,
+    "points": 28,
+    "joues": 10,
     "gagnes": 6,
     "nuls": 0,
-    "perdus": 3
+    "perdus": 4
   },
   {
     "equipe": "FC TIKITACOS",
@@ -40,6 +40,14 @@
     "perdus": 2
   },
   {
+    "equipe": "ASTEC FC",
+    "points": 20,
+    "joues": 7,
+    "gagnes": 4,
+    "nuls": 1,
+    "perdus": 2
+  },
+  {
     "equipe": "LA DISTILLERIE FC A",
     "points": 19,
     "joues": 10,
@@ -54,14 +62,6 @@
     "gagnes": 3,
     "nuls": 1,
     "perdus": 4
-  },
-  {
-    "equipe": "ASTEC FC",
-    "points": 16,
-    "joues": 6,
-    "gagnes": 3,
-    "nuls": 1,
-    "perdus": 2
   },
   {
     "equipe": "PARIS ASF",
