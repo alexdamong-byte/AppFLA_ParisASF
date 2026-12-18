@@ -650,8 +650,11 @@
     "domicile": "CLAN TETARD FC",
     "exterieur": "ASTEC FC",
     "date": "2026-12-17T20:00:00",
-    "score": null,
-    "statut": "upcoming"
+    "score": [
+      1,
+      3
+    ],
+    "statut": "past"
   },
   {
     "journee": 10,
@@ -967,16 +970,16 @@
   },
   {
     "journee": 15,
-    "domicile": "LA DISTILLERIE FC A",
-    "exterieur": "PANAMPRIDE FC B",
+    "domicile": "PANAMPRIDE FC C",
+    "exterieur": "ASTEC FC",
     "date": "2027-03-03T21:00:00",
     "score": null,
     "statut": "upcoming"
   },
   {
     "journee": 15,
-    "domicile": "PANAMPRIDE FC C",
-    "exterieur": "ASTEC FC",
+    "domicile": "LA DISTILLERIE FC A",
+    "exterieur": "PANAMPRIDE FC B",
     "date": "2027-03-03T21:00:00",
     "score": null,
     "statut": "upcoming"
