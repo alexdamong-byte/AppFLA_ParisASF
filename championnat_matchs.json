@@ -642,8 +642,11 @@
     "domicile": "PARIS ASF",
     "exterieur": "TECHNIP",
     "date": "2026-12-16T21:30:00",
-    "score": null,
-    "statut": "upcoming"
+    "score": [
+      3,
+      2
+    ],
+    "statut": "past"
   },
   {
     "journee": 9,
