@@ -65,11 +65,19 @@
   },
   {
     "equipe": "PARIS ASF",
-    "points": 14,
-    "joues": 5,
+    "points": 15,
+    "joues": 6,
     "gagnes": 3,
     "nuls": 0,
-    "perdus": 2
+    "perdus": 3
+  },
+  {
+    "equipe": "TECHNIP",
+    "points": 15,
+    "joues": 8,
+    "gagnes": 2,
+    "nuls": 1,
+    "perdus": 5
   },
   {
     "equipe": "PANAMPRIDE FC C",
@@ -94,14 +102,6 @@
     "gagnes": 0,
     "nuls": 3,
     "perdus": 6
-  },
-  {
-    "equipe": "TECHNIP",
-    "points": 11,
-    "joues": 7,
-    "gagnes": 1,
-    "nuls": 1,
-    "perdus": 5
   },
   {
     "equipe": "PAZIZOU FC A",

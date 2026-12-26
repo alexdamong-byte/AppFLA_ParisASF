@@ -133,6 +133,20 @@
     "exterieur": "TECHNIP",
     "date": "2026-12-16T21:30:00",
     "venue": "Stade Municipal de Chatillon",
+    "score": [
+      4,
+      6
+    ],
+    "statut": "past"
+  },
+  {
+    "competition": "Championnat",
+    "competition_nom": "Foot à 7 - Semaine - 4ème division A · Journée 11 · Aller",
+    "journee": 11,
+    "domicile": "PARIS ASF",
+    "exterieur": "LA DISTILLERIE FC C",
+    "date": "2027-01-06T21:30:00",
+    "venue": "Stade Municipal de Chatillon",
     "score": null,
     "statut": "upcoming"
   },
@@ -342,17 +356,6 @@
     "exterieur": "PARIS ASF",
     "date": "2027-06-16T21:00:00",
     "venue": "Parc des Sports de Bobigny - terrain 5",
-    "score": null,
-    "statut": "upcoming"
-  },
-  {
-    "competition": "Championnat",
-    "competition_nom": "Foot à 7 - Semaine - 4ème division A · Journée 11 · Aller",
-    "journee": 11,
-    "domicile": "PARIS ASF",
-    "exterieur": "LA DISTILLERIE FC C",
-    "date": "2027-01-06T21:30:00",
-    "venue": "Stade Municipal de Chatillon",
     "score": null,
     "statut": "upcoming"
   }
